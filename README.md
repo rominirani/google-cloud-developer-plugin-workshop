@@ -4,7 +4,7 @@ A complete, zero-assumption workshop kit for learning and practicing the open **
 
 It starts from square one (explaining what an Agent Harness, an Agent Plugin, a Skill, a Rule, and MCP are in plain English) and moves into **three progressive, 100% serverless Google Cloud project scenarios** that participants build, inspect in the Google Cloud Console, and clean up safely by prompting their AI coding agent.
 
-> **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as the live workshop example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and **Gemini CLI** as well.
+> **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as the live workshop example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting the open plugin standard.
 
 ---
 
@@ -80,9 +80,6 @@ gcloud services enable developerknowledge.googleapis.com --project=YOUR_PROJECT_
 export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
 ```
 Add the Developer Knowledge MCP entry in `~/.codex/config.toml` (see the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli) for the exact snippet).
-
-### Gemini CLI
-The plugin also ships `gemini-extension.json` pointing to `https://developerknowledge.googleapis.com/mcp` with `google_credentials`.
 
 ### Corporate Firewall, Proxy, and Sandbox Notes (v1.1.25)
 If participants run behind a corporate proxy or strict local sandbox, verify outbound HTTPS access to:

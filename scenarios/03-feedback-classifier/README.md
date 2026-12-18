@@ -11,7 +11,7 @@ In this final workshop scenario, you will use the **Google Cloud Developer Plugi
 3. **BigQuery** stores every classified record in a cost-optimized, date-partitioned and clustered table (`customer_feedback.feedback_events`).
 4. **Live Log Detective ("Break and Debug"):** You click a controlled **"Simulate Error"** button on your live app, and ask your AI agent to write a Cloud Logging filter query, inspect the live logs, find your exact error trace code, and diagnose the root cause!
 
-> **Works in any Agent Harness:** Every prompt below works in Google Antigravity (our example), Claude Code, Codex CLI, or Gemini CLI with `google-cloud-developer` installed.
+> **Works in any Agent Harness:** Every prompt below works in Google Antigravity (our example), Claude Code, Codex CLI, or any open `agent-plugins.org` harness with `google-cloud-developer` installed.
 
 ![Scenario 3 Architecture: Customer Feedback Classifier and Live Log Detective](./diagram.svg)
 

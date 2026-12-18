@@ -2,7 +2,7 @@
 
 **Target Duration:** 30 minutes (18 min slides + 8 min live demo + 4 min Q&A)
 **Audience:** Beginners to experienced developers (zero prior assumptions: defines Agent Harness, Plugin, Skill, Rule, and MCP from scratch)
-**Core Message:** One open, vendor-neutral plugin (`google-cloud-developer`, `v1.1.25`) works in **any Agent Harness** (Antigravity, Claude Code, Codex CLI, Gemini CLI). Antigravity is used as the live example.
+**Core Message:** One open, vendor-neutral plugin (`google-cloud-developer`, `v1.1.25`) works in **any Agent Harness** (Antigravity, Claude Code, Codex CLI, and any `agent-plugins.org` harness). Antigravity is used as the live example.
 **Style:** Romin Irani's 1-idea-per-slide, minimal-text stage design with conversational speaker notes and zero em dashes.
 
 ---
@@ -27,9 +27,9 @@
 - **On-Screen Text (3 Anchor Cards + Analogy Illustration):**
   - **The AI Model:** The brain that reads and reasons
   - **The Agent Harness:** The app that gives the brain hands (files, terminal, web)
-  - **Examples:** Antigravity, Claude Code, Codex CLI, Gemini CLI
+  - **Examples:** Antigravity, Claude Code, Codex CLI, and other modern AI coding editors
 - **Visual:** Custom minimal flat illustration (`slide03_harness_analogy.png`).
-- **Speaker Notes:** Let's demystify the phrase "Agent Harness" right away. On its own, an AI model like Gemini is just a brain in a box: it can read text and write text, but it cannot open your files, run a terminal command, or talk to Google Cloud. An Agent Harness is simply the software wrapper that gives that brain hands. Think of the AI model as a chef, and the harness as the kitchen with the knives, stove, and pantry. Popular harnesses today include Antigravity, Claude Code, Codex CLI, and Gemini CLI. Every developer has a favorite kitchen. Now, how do you teach that kitchen how to handle Google Cloud properly? That brings us to the second term: a plugin.
+- **Speaker Notes:** Let's demystify the phrase "Agent Harness" right away. On its own, an AI model like Gemini is just a brain in a box: it can read text and write text, but it cannot open your files, run a terminal command, or talk to Google Cloud. An Agent Harness is simply the software wrapper that gives that brain hands. Think of the AI model as a chef, and the harness as the kitchen with the knives, stove, and pantry. Popular harnesses today include Antigravity, Claude Code, and Codex CLI. Every developer has a favorite kitchen. Now, how do you teach that kitchen how to handle Google Cloud properly? That brings us to the second term: a plugin.
 
 ### Slide 4 | Mental Model 2 (Light) | 1.5 min
 - **Headline:** Second: What Is an Agent Plugin?
@@ -44,8 +44,8 @@
 - **Headline:** One Open Plugin. Any Agent Harness.
 - **On-Screen Text (Hub & Spoke Visual):**
   - Center: **`google-cloud-developer`** (`agent-plugins.org` open standard, pure Markdown + JSON)
-  - Spokes: **Antigravity** (Example Today) | **Claude Code** | **Codex CLI** | **Gemini CLI**
-- **Speaker Notes:** This is the single most important takeaway if your team uses more than one AI coding tool. The Google Cloud Developer Plugin is NOT locked to one IDE. It is built on the open, vendor-neutral Agent Plugins specification at `agent-plugins.org`. Inside one single folder, Google ships lightweight manifest files for Antigravity, Claude Code, Codex CLI, and Gemini CLI, all pointing to the exact same Markdown skills and rules. There are zero lines of custom runtime code to maintain. If one engineer loves Antigravity, another uses Claude Code, and another prefers Codex CLI, everyone gets the exact same Google Cloud safety guardrails.
+  - Spokes: **Antigravity** (Example Today) | **Claude Code** | **Codex CLI** | **Any Open Harness**
+- **Speaker Notes:** This is the single most important takeaway if your team uses more than one AI coding tool. The Google Cloud Developer Plugin is NOT locked to one IDE. It is built on the open, vendor-neutral Agent Plugins specification at `agent-plugins.org`. Inside one single folder, Google ships lightweight manifest files for Antigravity, Claude Code, Codex CLI, and any open harness supporting `agent-plugins.org`, all pointing to the exact same Markdown skills and rules. There are zero lines of custom runtime code to maintain. If one engineer loves Antigravity, another uses Claude Code, and another prefers Codex CLI, everyone gets the exact same Google Cloud safety guardrails.
 
 ### Slide 6 | Inside the Box (Light) | 1.5 min
 - **Headline:** What Is Inside the Plugin?
@@ -93,7 +93,7 @@
   - **Antigravity (Example):** `agy plugin install google-cloud-developer` (or 1-click Marketplace Add; keyless Google sign-in)
   - **Claude Code:** `claude plugin marketplace add google/skills` then `claude plugin install google-cloud-developer@google-plugins`
   - **Codex CLI:** `codex plugin marketplace add google/skills` then `codex plugin add google-cloud-developer@google-plugins`
-  - *Footer note:* Also ships `gemini-extension.json` for Gemini CLI. Claude Code and Codex CLI export `DEVELOPERKNOWLEDGE_API_KEY`.
+  - *Footer note:* Also includes standard `plugin.json` and `.mcp.json` manifests for any `agent-plugins.org` harness. Claude Code and Codex CLI export `DEVELOPERKNOWLEDGE_API_KEY`.
 - **Speaker Notes:** Here is how fast it is to get started, no matter which harness your team picked. In Antigravity, you can install it with one click from the Marketplace or a single `agy plugin install` command, and it uses keyless Google credentials out of the box. In Claude Code or Codex CLI, you add the `google/skills` marketplace, install `google-cloud-developer@google-plugins`, enable the Developer Knowledge API in your project, and export `DEVELOPERKNOWLEDGE_API_KEY`. Same plugin, same safety rules, any harness.
 
 ### Slide 12 | Concrete Example: Antigravity (Light) | 1.5 min
@@ -133,7 +133,7 @@
     - Open Plugin Spec: `agent-plugins.org`
     - Antigravity Codelab: `codelabs.developers.google.com/cloud-dev-plugin-agy`
     - Developer Knowledge MCP: `developers.google.com/knowledge/mcp`
-- **Speaker Notes:** To wrap up: you do not need to memorize hundreds of cloud flags or build custom guardrails for every AI coding tool your team uses. Install one open plugin, bring it into Antigravity, Claude Code, Codex CLI, or Gemini CLI, and start building safely on Google Cloud with live docs and zero static keys. Grab a photo of these links, try the four starter prompts today, and I would love to take your questions now.
+- **Speaker Notes:** To wrap up: you do not need to memorize hundreds of cloud flags or build custom guardrails for every AI coding tool your team uses. Install one open plugin, bring it into Antigravity, Claude Code, Codex CLI, or any open harness, and start building safely on Google Cloud with live docs and zero static keys. Grab a photo of these links, try the four starter prompts today, and I would love to take your questions now.
 
 ---
 

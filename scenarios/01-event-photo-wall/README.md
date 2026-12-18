@@ -6,7 +6,7 @@ Suppose you are helping run a weekend local developer meetup or community hackat
 
 In this hands-on scenario, you will build and deploy that entire web app by prompting an AI coding agent equipped with the **Google Cloud Developer Plugin** (`google-cloud-developer`). Rather than copying commands from scattered wiki pages or creating risky JSON key files, you will guide the agent through five plain-English prompts and verify every piece yourself in the Google Cloud Console.
 
-> **Works in any Agent Harness:** The prompts in this guide work in any coding harness that follows the open `agent-plugins.org` specification, including Google Antigravity (used as our example here), Claude Code, Codex CLI, and Gemini CLI.
+> **Works in any Agent Harness:** The prompts in this guide work in any coding harness that follows the open `agent-plugins.org` specification, including Google Antigravity (used as our example here), Claude Code, and Codex CLI.
 
 ![Scenario 1 Architecture: Community Event Photo and Receipt Wall](./diagram.svg)
 

@@ -8,7 +8,7 @@ Instead, real shops decouple the counter from the kitchen: the cashier writes do
 
 In this workshop scenario, you will build that exact event-driven pattern on Google Cloud using the **Google Cloud Developer Plugin** (`google-cloud-developer`): a public storefront (`order-web`), a private kitchen processor (`kitchen-worker`) locked behind IAM authentication, a **Pub/Sub** ticket queue between them, **Firestore** to store order status, and a **Cloud Monitoring** 5xx alert so you know immediately if the storefront breaks.
 
-> **Works in any Agent Harness:** Every prompt below works identically in Google Antigravity (our workshop example), Claude Code, Codex CLI, or Gemini CLI once `google-cloud-developer` is installed.
+> **Works in any Agent Harness:** Every prompt below works identically in Google Antigravity (our workshop example), Claude Code, Codex CLI, or any open `agent-plugins.org` harness once `google-cloud-developer` is installed.
 
 ![Scenario 2 Architecture: Tea-Shop Order Intake and Kitchen Queue](./diagram.svg)
 

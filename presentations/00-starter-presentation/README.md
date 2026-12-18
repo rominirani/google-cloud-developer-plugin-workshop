@@ -1,6 +1,6 @@
 # Part 0: Getting Started with the Google Cloud Developer Plugin
 
-A 15-slide, zero-assumption starter presentation (~30 minutes including an 8-minute live demo) that explains Agent Harnesses, Agent Plugins, Skills, Rules, and MCP in plain English, and shows how one open plugin (`google-cloud-developer` v1.1.25) works across Antigravity, Claude Code, Codex CLI, and Gemini CLI.
+A 15-slide, zero-assumption starter presentation (~30 minutes including an 8-minute live demo) that explains Agent Harnesses, Agent Plugins, Skills, Rules, and MCP in plain English, and shows how one open plugin (`google-cloud-developer` v1.1.25) works across Antigravity, Claude Code, Codex CLI, and any harness supporting `agent-plugins.org`.
 
 ## Presentation Files
 
