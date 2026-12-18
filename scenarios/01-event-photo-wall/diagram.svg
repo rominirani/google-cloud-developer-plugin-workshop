@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="w1" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr1" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="440" fill="#f8fafc" rx="16"/>
+  <rect x="32" y="20" width="1136" height="66" rx="12" fill="#0f172a"/>
+  <text x="58" y="48" fill="#ffffff" font-size="20" font-weight="700">Scenario 1: Community Event Photo &amp; Receipt Wall</text>
+  <text x="58" y="72" fill="#94a3b8" font-size="13">Cloud Run + Dedicated Least-Privilege Service Account + Hardened Cloud Storage Bucket (Zero Static JSON Keys)</text>
+
+  <g filter="url(#w1)">
+    <rect x="32" y="116" width="230" height="196" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="32" y="116" width="230" height="42" rx="12" fill="#eff6ff"/>
+    <text x="50" y="142" fill="#1d4ed8" font-size="14" font-weight="700">1. Attendee Browser</text>
+    <text x="50" y="180" fill="#334155" font-size="12.5">• Picks photo or receipt</text>
+    <text x="50" y="202" fill="#334155" font-size="12.5">• Enters short caption</text>
+    <text x="50" y="224" fill="#334155" font-size="12.5">• POST /upload (HTTPS)</text>
+    <text x="50" y="266" fill="#1d4ed8" font-size="12" font-weight="600">XSS-escaped gallery UI</text>
+  </g>
+
+  <line x1="262" y1="214" x2="314" y2="214" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <g filter="url(#w1)">
+    <rect x="322" y="116" width="280" height="196" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+    <rect x="322" y="116" width="280" height="42" rx="12" fill="#ecfdf5"/>
+    <text x="340" y="142" fill="#047857" font-size="14" font-weight="700">2. Cloud Run Service</text>
+    <text x="340" y="180" fill="#0f172a" font-size="12.5" font-weight="700">event-photo-wall</text>
+    <text x="340" y="202" fill="#334155" font-size="12.5">• FastAPI + MIME &amp; 5 MiB guard</text>
+    <text x="340" y="224" fill="#334155" font-size="12.5">• Scales to zero (--min=0 --max=2)</text>
+    <text x="340" y="246" fill="#334155" font-size="12.5">• Uses keyless google.auth.default()</text>
+    <text x="340" y="280" fill="#047857" font-size="12" font-weight="600">Attached Custom Service Account</text>
+  </g>
+
+  <line x1="602" y1="214" x2="654" y2="214" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <g filter="url(#w1)">
+    <rect x="662" y="116" width="224" height="196" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+    <rect x="662" y="116" width="224" height="42" rx="12" fill="#fffbeb"/>
+    <text x="680" y="142" fill="#b45309" font-size="14" font-weight="700">3. IAM Identity</text>
+    <text x="680" y="180" fill="#0f172a" font-size="12" font-weight="700">event-wall-sa@YOUR_PROJECT_ID</text>
+    <text x="680" y="204" fill="#334155" font-size="12.5">• Scoped ONLY to this bucket</text>
+    <text x="680" y="226" fill="#334155" font-size="12.5">• Role: storage.objectUser</text>
+    <text x="680" y="248" fill="#15803d" font-size="12.5" font-weight="700">• 0 exported JSON keys</text>
+    <text x="680" y="280" fill="#b45309" font-size="12" font-weight="600">Verified in IAM Console</text>
+  </g>
+
+  <line x1="886" y1="214" x2="938" y2="214" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr1)"/>
+
+  <g filter="url(#w1)">
+    <rect x="946" y="116" width="222" height="196" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+    <rect x="946" y="116" width="222" height="42" rx="12" fill="#eff6ff"/>
+    <text x="964" y="142" fill="#1d4ed8" font-size="14" font-weight="700">4. Hardened Bucket</text>
+    <text x="964" y="180" fill="#334155" font-size="12.5">• Uniform Bucket Access: ON</text>
+    <text x="964" y="202" fill="#334155" font-size="12.5">• Public Access: ENFORCED</text>
+    <text x="964" y="224" fill="#334155" font-size="12.5">• Soft Delete retention active</text>
+    <text x="964" y="246" fill="#334155" font-size="12.5">• Stores uploads/ + metadata</text>
+    <text x="964" y="280" fill="#1d4ed8" font-size="12" font-weight="600">Verified in Storage Console</text>
+  </g>
+
+  <rect x="32" y="340" width="1136" height="72" rx="10" fill="#0f172a"/>
+  <text x="58" y="368" fill="#38bdf8" font-size="12.5" font-weight="700">PLUGIN SKILLS EXERCISED: recipe-onboarding + recipe-auth + gcloud + cloud-run-basics + google-cloud-storage-bucket-architect</text>
+  <text x="58" y="392" fill="#e2e8f0" font-size="12.5">Guardrail checkpoints: refuses static JSON key creation, probes --limit=1 before listing URLs, and stops at Denylist before cleanup.</text>
+</svg>

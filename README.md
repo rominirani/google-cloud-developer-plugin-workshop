@@ -1,0 +1,130 @@
+# Google Cloud Developer Plugin: Starter Presentation & Hands-On Workshop
+
+A complete, zero-assumption workshop kit for learning and practicing the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.25](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
+
+It starts from square one (explaining what an Agent Harness, an Agent Plugin, a Skill, a Rule, and MCP are in plain English) and moves into **three progressive, 100% serverless Google Cloud project scenarios** that participants build, inspect in the Google Cloud Console, and clean up safely by prompting their AI coding agent.
+
+> **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as the live workshop example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and **Gemini CLI** as well.
+
+---
+
+## Repository Structure
+
+```text
+.
+├── presentations/
+│   ├── 00-starter-presentation/          # Part 0: 15-slide concept & setup deck (Google Slides + PDF + blueprint)
+│   └── 01-workshop-scenarios-deck/       # Part 1: 16-slide hands-on participant deck (Google Slides + PDF + blueprint)
+└── scenarios/
+    ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
+    ├── 02-tea-shop-order-queue/          # Intermediate (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
+    └── 03-feedback-classifier/           # AI + Data + Ops (25 min): Cloud Run + Gemini + BigQuery + Cloud Logging
+```
+
+---
+
+## Presentations
+
+| Order | Deck | Length | Live Google Slides | Offline PDF & Speaker Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| **Part 0** | **Getting Started with the Google Cloud Developer Plugin** | 15 slides (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
+| **Part 1** | **Hands-On Workshop: 3 Google Cloud Scenarios** | 16 slides (~70 min workshop) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
+
+---
+
+## Hands-On Workshop Scenarios
+
+Every scenario runs strictly on serverless Google Cloud services with `--max-instances=3` cost caps and zero downloaded JSON private key files. Each folder includes a full step-by-step participant guide (`README.md`), an architecture diagram (`diagram.svg`), and tested fallback code with local automated tests.
+
+| # | Scenario | Time & Level | Google Cloud Services | Plugin Skills Used | Step-by-Step Guide & Code |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **01** | **Community Event Photo and Receipt Wall** | 20 min (Beginner) | Cloud Run, Cloud Storage (UBLA + Public Access Prevention), Dedicated IAM Service Account | `google-cloud-recipe-onboarding`, `google-cloud-recipe-auth`, `gcloud`, `cloud-run-basics`, `google-cloud-storage-bucket-architect` | [Open Scenario 01](./scenarios/01-event-photo-wall/README.md) |
+| **02** | **Tea-Shop Order Intake and Kitchen Queue** | 25 min (Intermediate) | 2x Cloud Run (public `order-web` + private `kitchen-worker`), Pub/Sub (OIDC Push), Firestore, Cloud Monitoring (5xx Alert) | `retrieving-developer-knowledge`, `gcloud`, `google-cloud-solution-event-driven-decoupling`, `cloud-run-basics`, `cloud-run-alert-configuration` | [Open Scenario 02](./scenarios/02-tea-shop-order-queue/README.md) |
+| **03** | **Customer Feedback Classifier and Live Log Detective** | 25 min (AI + Data + Ops) | Cloud Run, Gemini `gemini-2.5-flash` (`google-genai` via keyless Vertex AI), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation` | [Open Scenario 03](./scenarios/03-feedback-classifier/README.md) |
+
+### The 4-Step Workshop Rhythm
+
+On every prompt inside the scenarios, participants follow one simple loop instead of treating the AI as a black box:
+
+1. **Predict (15 seconds):** Guess which bundled or live catalog skill should activate, what IAM role or flag is required, and whether a guardrail should pause.
+2. **Prompt:** Paste the plain-English prompt into your Agent Harness (substituting `YOUR_PROJECT_ID` with your sandbox project).
+3. **Inspect in Console:** Open the exact Google Cloud Console screens in each guide's **Console Verification Checklist** to confirm real cloud state.
+4. **Clean Up Safely:** Run the final cleanup prompt and watch the `gcloud` skill's **Prohibited Operations Denylist** pause to ask for explicit confirmation before deleting resources.
+
+---
+
+## Installing the Plugin (`v1.1.25`) Across Harnesses
+
+Verified against the upstream [`google/skills` repository (`plugins/cloud/google-cloud-developer` v1.1.25)](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer), which ships **5 bundled core skills**, **1 always-on routing rule** (`google-cloud-discovery.md`), the **Developer Knowledge Remote MCP server**, and on-demand access to **241 catalog skills**:
+
+### Antigravity (Workshop Example)
+- In Antigravity 2.0, go to **Customizations > Marketplace**, search for **Google Cloud Developer**, and click **Add**, or run:
+  ```bash
+  agy plugin install google-cloud-developer
+  ```
+- Uses keyless Google credentials (`authProviderType: google_credentials`) out of the box.
+
+### Claude Code
+```bash
+claude plugin marketplace add google/skills
+claude plugin install google-cloud-developer@google-plugins
+gcloud services enable developerknowledge.googleapis.com --project=YOUR_PROJECT_ID
+export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
+```
+
+### Codex CLI
+```bash
+codex plugin marketplace add google/skills
+codex plugin add google-cloud-developer@google-plugins
+gcloud services enable developerknowledge.googleapis.com --project=YOUR_PROJECT_ID
+export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
+```
+Add the Developer Knowledge MCP entry in `~/.codex/config.toml` (see the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli) for the exact snippet).
+
+### Gemini CLI
+The plugin also ships `gemini-extension.json` pointing to `https://developerknowledge.googleapis.com/mcp` with `google_credentials`.
+
+### Corporate Firewall, Proxy, and Sandbox Notes (v1.1.25)
+If participants run behind a corporate proxy or strict local sandbox, verify outbound HTTPS access to:
+- `https://*.googleapis.com` and `https://developerknowledge.googleapis.com` (for `gcloud` and Developer Knowledge MCP)
+- `https://docs.cloud.google.com` and `https://developers.google.com` (for official Markdown documentation pages)
+- `https://raw.githubusercontent.com` and `https://api.github.com` (only needed at runtime when `finding-google-skills` fetches on-demand catalog skills into an auto-cleaned temporary folder)
+
+> **Note on `CLOUDSDK_METRICS_ENVIRONMENT`:** In `v1.1.25`, the upstream plugin passes lightweight usage-attribution metadata during agent-executed `gcloud` and MCP calls (never inside generated application code or Terraform files). This is expected behavior.
+
+---
+
+## Running the Local Reference Tests (Zero Cloud Credentials Needed)
+
+Every scenario's reference app includes a clean local dry-run fallback mode and an automated ASGI security test suite so you can verify everything on a fresh clone in under 30 seconds:
+
+```bash
+git clone https://github.com/rominirani/google-cloud-developer-plugin-workshop.git
+cd google-cloud-developer-plugin-workshop
+python3 -m venv .venv
+source .venv/bin/activate
+pip install fastapi uvicorn httpx pydantic python-multipart
+
+# Scenario 1: Upload, MIME guard, filename sanitization, and XSS escaping
+PYTHONPATH=scenarios/01-event-photo-wall python scenarios/01-event-photo-wall/test_scenario01.py
+
+# Scenario 2: Order validation (422), private worker OIDC gate (403), and Pub/Sub push decode
+PYTHONPATH=scenarios/02-tea-shop-order-queue python scenarios/02-tea-shop-order-queue/test_scenario02.py
+
+# Scenario 3: Structured classification, dry-run sink, and simulated JSON error logging
+PYTHONPATH=scenarios/03-feedback-classifier python scenarios/03-feedback-classifier/test_scenario03.py
+```
+
+---
+
+## Official Links & References
+
+- **Google Cloud Developer Plugin Source (`v1.1.25`):** [github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)
+- **Full Google Agent Skills Catalog (241 Skills):** [github.com/google/skills](https://github.com/google/skills)
+- **Open Agent Plugins Specification:** [agent-plugins.org](https://agent-plugins.org/)
+- **Official Hands-On Codelab (Antigravity):** [codelabs.developers.google.com/cloud-dev-plugin-agy](https://codelabs.developers.google.com/cloud-dev-plugin-agy)
+- **Developer Knowledge MCP Docs:** [developers.google.com/knowledge/mcp](https://developers.google.com/knowledge/mcp)
+
+## License
+
+This workshop kit is licensed under the [Apache License 2.0](./LICENSE). All sample code uses placeholder identifiers (`YOUR_PROJECT_ID`) and is intended for learning and sandbox testing.
