@@ -13,7 +13,7 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 ```text
 .
 ├── presentations/
-│   ├── 00-starter-presentation/          # Part 0: 15-slide concept & setup deck (Google Slides + PDF + blueprint)
+│   ├── 00-starter-presentation/          # Part 0: 15-slide (+ 1 appendix) concept & setup deck (Google Slides + PDF + blueprint)
 │   └── 01-workshop-scenarios-deck/       # Part 1: 16-slide hands-on participant deck (Google Slides + PDF + blueprint)
 └── scenarios/
     ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
@@ -27,7 +27,7 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 
 | Order | Deck | Length | Live Google Slides | Offline PDF & Speaker Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Part 0** | **Getting Started with the Google Cloud Developer Plugin** | 15 slides (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
+| **Part 0** | **Getting Started with the Google Cloud Developer Plugin** | 15 slides + 1 appendix (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
 | **Part 1** | **Hands-On Workshop: 3 Google Cloud Scenarios** | 16 slides (~70 min workshop) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
 
 ---
