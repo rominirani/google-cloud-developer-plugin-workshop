@@ -4,7 +4,7 @@
 - **Offline PDF:** [slides.pdf](./slides.pdf)
 - **Companion Part 0 Starter Deck:** [Getting Started with the Google Cloud Developer Plugin](../00-starter-presentation/README.md)
 - **Slide Count:** 16 slides (Dark openers + Light content + Dark closing rhythm)
-- **Upstream Alignment:** Verified against `google-cloud-developer` `v1.1.25` (241 live catalog skills, verified `cloud-dev-plugin-agy` Codelab link).
+- **Upstream Alignment:** Verified against `google-cloud-developer` `v1.1.26` (241 live catalog skills, verified `cloud-dev-plugin-agy` Codelab link).
 
 ---
 

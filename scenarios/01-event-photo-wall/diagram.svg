@@ -41,7 +41,7 @@
     <rect x="662" y="116" width="224" height="196" rx="12" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
     <rect x="662" y="116" width="224" height="42" rx="12" fill="#fffbeb"/>
     <text x="680" y="142" fill="#b45309" font-size="14" font-weight="700">3. IAM Identity</text>
-    <text x="680" y="180" fill="#0f172a" font-size="12" font-weight="700">event-wall-sa@YOUR_PROJECT_ID</text>
+    <text x="680" y="180" fill="#0f172a" font-size="12" font-weight="700">event-wall-sa (Dedicated SA)</text>
     <text x="680" y="204" fill="#334155" font-size="12.5">• Scoped ONLY to this bucket</text>
     <text x="680" y="226" fill="#334155" font-size="12.5">• Role: storage.objectUser</text>
     <text x="680" y="248" fill="#15803d" font-size="12.5" font-weight="700">• 0 exported JSON keys</text>

@@ -1,6 +1,6 @@
 # Google Cloud Developer Plugin: Starter Presentation & Hands-On Workshop
 
-A complete, zero-assumption workshop kit for learning and practicing the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.25](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
+A complete, zero-assumption workshop kit for learning and practicing the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.26](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
 
 It starts from square one (explaining what an Agent Harness, an Agent Plugin, a Skill, a Rule, and MCP are in plain English) and moves into **three progressive, 100% serverless Google Cloud project scenarios** that participants build, inspect in the Google Cloud Console, and clean up safely by prompting their AI coding agent.
 
@@ -15,11 +15,29 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 ├── presentations/
 │   ├── 00-starter-presentation/          # Part 0: 15-slide (+ 1 appendix) concept & setup deck (Google Slides + PDF + blueprint)
 │   └── 01-workshop-scenarios-deck/       # Part 1: 16-slide hands-on participant deck (Google Slides + PDF + blueprint)
+├── series/
+│   ├── README.md                         # 4-Part Blog Series index (updated for v1.1.26)
+│   ├── part-01-getting-started.md        # Part 1: Mental models, setup & 4 first prompts
+│   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
+│   ├── part-03-hands-on-scenarios.md     # Part 3: 3 progressive serverless project scenarios
+│   ├── part-04-day2-skill-workouts.md    # Part 4: Zero-infra Day-2 audits (Code-Aware IAM, WAF, FinOps, DBs)
+│   └── diagrams/                         # 7 editable SVGs + 2x Retina PNGs
 └── scenarios/
     ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
     ├── 02-tea-shop-order-queue/          # Intermediate (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
     └── 03-feedback-classifier/           # AI + Data + Ops (25 min): Cloud Run + Gemini + BigQuery + Cloud Logging
 ```
+
+---
+
+## 4-Part Blog Series (`v1.1.26`)
+
+Read the full plain-English tutorial series verified live in Google Antigravity ([series/README.md](./series/README.md)):
+
+1. **[Part 1: Getting Started with the Google Cloud Developer Plugin](./series/part-01-getting-started.md)**
+2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
+3. **[Part 3: Hands-On Scenarios: Putting Specific Google Cloud Skills to Work](./series/part-03-hands-on-scenarios.md)**
+4. **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, WAF Reviews, Logging FinOps, and Database Selection](./series/part-04-day2-skill-workouts.md)**
 
 ---
 
@@ -53,9 +71,9 @@ On every prompt inside the scenarios, participants follow one simple loop instea
 
 ---
 
-## Installing the Plugin (`v1.1.25`) Across Harnesses
+## Installing the Plugin (`v1.1.26`) Across Harnesses
 
-Verified against the upstream [`google/skills` repository (`plugins/cloud/google-cloud-developer` v1.1.25)](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer), which ships **5 bundled core skills**, **1 always-on routing rule** (`google-cloud-discovery.md`), the **Developer Knowledge Remote MCP server**, and on-demand access to **241 catalog skills**:
+Verified against the upstream [`google/skills` repository (`plugins/cloud/google-cloud-developer` v1.1.26)](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer), which ships **5 bundled core skills**, **1 always-on routing rule** (`google-cloud-discovery.md`), the **Developer Knowledge Remote MCP server**, and on-demand access to **241 catalog skills**:
 
 ### Antigravity (Workshop Example)
 - In Antigravity 2.0, go to **Customizations > Marketplace**, search for **Google Cloud Developer**, and click **Add**, or run:
@@ -81,13 +99,13 @@ export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
 ```
 Add the Developer Knowledge MCP entry in `~/.codex/config.toml` (see the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli) for the exact snippet).
 
-### Corporate Firewall, Proxy, and Sandbox Notes (v1.1.25)
+### Corporate Firewall, Proxy, and Sandbox Notes (v1.1.26)
 If participants run behind a corporate proxy or strict local sandbox, verify outbound HTTPS access to:
 - `https://*.googleapis.com` and `https://developerknowledge.googleapis.com` (for `gcloud` and Developer Knowledge MCP)
 - `https://docs.cloud.google.com` and `https://developers.google.com` (for official Markdown documentation pages)
 - `https://raw.githubusercontent.com` and `https://api.github.com` (only needed at runtime when `finding-google-skills` fetches on-demand catalog skills into an auto-cleaned temporary folder)
 
-> **Note on `CLOUDSDK_METRICS_ENVIRONMENT`:** In `v1.1.25`, the upstream plugin passes lightweight usage-attribution metadata during agent-executed `gcloud` and MCP calls (never inside generated application code or Terraform files). This is expected behavior.
+> **Note on `CLOUDSDK_METRICS_ENVIRONMENT`:** In `v1.1.26`, the upstream plugin passes lightweight usage-attribution metadata during agent-executed `gcloud` and MCP calls (never inside generated application code or Terraform files). This is expected behavior.
 
 ---
 
@@ -116,7 +134,7 @@ PYTHONPATH=scenarios/03-feedback-classifier python scenarios/03-feedback-classif
 
 ## Official Links & References
 
-- **Google Cloud Developer Plugin Source (`v1.1.25`):** [github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)
+- **Google Cloud Developer Plugin Source (`v1.1.26`):** [github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)
 - **Full Google Agent Skills Catalog (241 Skills):** [github.com/google/skills](https://github.com/google/skills)
 - **Open Agent Plugins Specification:** [agent-plugins.org](https://agent-plugins.org/)
 - **Official Hands-On Codelab (Antigravity):** [codelabs.developers.google.com/cloud-dev-plugin-agy](https://codelabs.developers.google.com/cloud-dev-plugin-agy)

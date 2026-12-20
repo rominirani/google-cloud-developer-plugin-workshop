@@ -3,7 +3,7 @@
 **Target Duration:** 30 minutes (18.5 min slides + 8 min live demo + 3.5 min Q&A)
 **Slide Count:** 15 presented slides + 1 skipped appendix slide (16 slides total in deck and exported PDF)
 **Audience:** Beginners to experienced developers (zero prior assumptions: defines Agent Harness, Plugin, Skill, Rule, and MCP from scratch)
-**Core Message:** One open, vendor-neutral plugin (`google-cloud-developer`, `v1.1.25`) works in **any Agent Harness** (Antigravity, Claude Code, Codex CLI, and any `agent-plugins.org` harness). Antigravity is used as the live example.
+**Core Message:** One open, vendor-neutral plugin (`google-cloud-developer`, `v1.1.26`) works in **any Agent Harness** (Antigravity, Claude Code, Codex CLI, and any `agent-plugins.org` harness). Antigravity is used as the live example.
 **Style:** Romin Irani's 1-idea-per-slide, minimal-text stage design with conversational speaker notes and zero em dashes.
 
 ---
@@ -11,7 +11,7 @@
 ### Slide 1 | Title (Dark) | 1.0 min
 - **Headline:** Getting Started with the Google Cloud Developer Plugin
 - **Subtitle:** Teach any AI coding agent to work safely on Google Cloud. Zero prior knowledge assumed.
-- **On-Screen Text:** `STARTER GUIDE | OPEN AGENT PLUGIN (v1.1.25)` | Romin Irani | Google Cloud Developer Relations | Works in Antigravity, Claude Code, Codex CLI & any open harness
+- **On-Screen Text:** `STARTER GUIDE | OPEN AGENT PLUGIN (v1.1.26)` | Romin Irani | Google Cloud Developer Relations | Works in Antigravity, Claude Code, Codex CLI & any open harness
 - **Visual:** Custom flat-vector hero illustration (`slide01_hero.png`) showing a portable plugin cube linking multiple coding harnesses to Google Cloud.
 - **Speaker Notes:** Welcome everyone. Today we are going to walk through the Google Cloud Developer Plugin from absolute square one. Even if you have never heard phrases like Agent Harness, Agent Skill, or MCP before walking into this room, you are in the right place. We will define every single term in plain English, show why this open plugin works in whichever AI coding tool you already prefer, use Antigravity as our concrete example, and get you running safely on Google Cloud in a couple of minutes. Let's start with the problem most developers hit the very first time they ask an AI coding assistant to touch the cloud.
 
@@ -54,7 +54,7 @@
   - **5 Core Skills (Everyday Google Cloud Playbooks):** 1) Project Onboarding, 2) Keyless Auth, 3) `gcloud` CLI Safety, 4) Official Docs Lookup, 5) Skill Finder
   - **1 Routing Rule (`google-cloud-discovery.md`, Always On):** Prevents the agent from guessing what a cloud skill says. Tells it to fetch specialized skills on demand.
   - **1 Remote MCP (Developer Knowledge Remote MCP):** Live HTTPS docs (`developerknowledge.googleapis.com/mcp`) across 20+ official Google doc sites.
-- **Speaker Notes:** So what actually lands on your laptop when you install `google-cloud-developer` version 1.1.25? Just three clean, lightweight pieces. Five bundled core skills that every single Google Cloud developer needs on Day 1: project onboarding, keyless auth, `gcloud` safety, official docs lookup, and a skill finder. One always-on routing rule that keeps the agent honest by forbidding it from pretending it read a skill it never opened. And one live Remote MCP server pointing straight to Google's official Developer Knowledge service. Let's look at how these five skills protect you every day.
+- **Speaker Notes:** So what actually lands on your laptop when you install `google-cloud-developer` version 1.1.26? Just three clean, lightweight pieces. Five bundled core skills that every single Google Cloud developer needs on Day 1: project onboarding, keyless auth, `gcloud` safety, official docs lookup, and a skill finder. One always-on routing rule that keeps the agent honest by forbidding it from pretending it read a skill it never opened. And one live Remote MCP server pointing straight to Google's official Developer Knowledge service. Let's look at how these five skills protect you every day.
 
 ### Slide 7 | Skills 1 & 2: Setup & Security (Light) | 1.5 min
 - **Headline:** Safe Project Setup and Zero-Key Auth

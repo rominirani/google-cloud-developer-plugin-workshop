@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 560" width="1120" height="560" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#137333"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="560" fill="#f8fafc"/>
+  <text x="48" y="44" font-size="14" font-weight="700" fill="#1a73e8" letter-spacing="1">PART 1 MENTAL MODEL</text>
+  <text x="48" y="80" font-size="28" font-weight="700" fill="#0f172a">How an Agent Harness and an Open Plugin Work Together</text>
+
+  <!-- Step 1: AI Model -->
+  <rect x="48" y="128" width="220" height="190" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="48" y="128" width="220" height="44" rx="14" fill="#0f172a"/>
+  <rect x="48" y="154" width="220" height="18" fill="#0f172a"/>
+  <text x="158" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">1. AI Model (Brain)</text>
+  <text x="158" y="206" text-anchor="middle" font-size="14" fill="#334155">Reads your question</text>
+  <text x="158" y="232" text-anchor="middle" font-size="14" fill="#334155">Reasons and plans steps</text>
+  <text x="158" y="268" text-anchor="middle" font-size="13" fill="#64748b">Cannot touch files or</text>
+  <text x="158" y="288" text-anchor="middle" font-size="13" fill="#64748b">terminal on its own</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="268" y1="223" x2="318" y2="223" stroke="#1a73e8" stroke-width="3" marker-end="url(#arrB)"/>
+
+  <!-- Step 2: Agent Harness -->
+  <rect x="326" y="114" width="440" height="224" rx="16" fill="#eff6ff" stroke="#1a73e8" stroke-width="2.5"/>
+  <text x="546" y="148" text-anchor="middle" font-size="18" font-weight="700" fill="#1a73e8">2. Agent Harness (The Kitchen)</text>
+  <text x="546" y="172" text-anchor="middle" font-size="13.5" fill="#334155">Antigravity (Example), Claude Code, Codex CLI, or any open harness</text>
+
+  <!-- Nested Plugin Box inside Harness -->
+  <rect x="352" y="192" width="388" height="126" rx="12" fill="#ffffff" stroke="#137333" stroke-width="2"/>
+  <text x="546" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#137333">google-cloud-developer Plugin (v1.1.26)</text>
+  <rect x="368" y="232" width="112" height="68" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="424" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#065f46">5 Core Skills</text>
+  <text x="424" y="276" text-anchor="middle" font-size="11.5" fill="#334155">Auth, gcloud,</text>
+  <text x="424" y="292" text-anchor="middle" font-size="11.5" fill="#334155">Docs, Finder</text>
+
+  <rect x="490" y="232" width="112" height="68" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+  <text x="546" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Routing Rule</text>
+  <text x="546" y="276" text-anchor="middle" font-size="11.5" fill="#334155">Always-on</text>
+  <text x="546" y="292" text-anchor="middle" font-size="11.5" fill="#334155">guardrails</text>
+
+  <rect x="612" y="232" width="112" height="68" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="668" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Remote MCP</text>
+  <text x="668" y="276" text-anchor="middle" font-size="11.5" fill="#334155">Live official</text>
+  <text x="668" y="292" text-anchor="middle" font-size="11.5" fill="#334155">Google docs</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="766" y1="223" x2="816" y2="223" stroke="#137333" stroke-width="3" marker-end="url(#arrG)"/>
+
+  <!-- Step 3: Google Cloud -->
+  <rect x="824" y="128" width="248" height="190" rx="14" fill="#ffffff" stroke="#137333" stroke-width="2"/>
+  <rect x="824" y="128" width="248" height="44" rx="14" fill="#137333"/>
+  <rect x="824" y="154" width="248" height="18" fill="#137333"/>
+  <text x="948" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">3. Safe Google Cloud</text>
+  <text x="948" y="204" text-anchor="middle" font-size="14" fill="#334155">Validated gcloud flags</text>
+  <text x="948" y="230" text-anchor="middle" font-size="14" fill="#334155">Keyless IAM (0 JSON keys)</text>
+  <text x="948" y="256" text-anchor="middle" font-size="14" fill="#334155">Human approval on deletes</text>
+  <text x="948" y="286" text-anchor="middle" font-size="13" font-weight="700" fill="#137333">241 catalog skills on demand</text>
+
+  <!-- Bottom portable strip -->
+  <rect x="48" y="380" width="1024" height="128" rx="14" fill="#0f172a"/>
+  <text x="78" y="414" font-size="13" font-weight="700" fill="#38bdf8" letter-spacing="0.8">OPEN AGENT-PLUGINS.ORG v1.0.0 STANDARD (ZERO VENDOR LOCK-IN)</text>
+  <text x="78" y="446" font-size="16" fill="#ffffff">One pure Markdown + JSON plugin folder works across Antigravity, Claude Code, Codex CLI, and any compatible harness.</text>
+  <text x="78" y="476" font-size="14" fill="#94a3b8">No custom runtime code to maintain. Every teammate gets the exact same Google Cloud safety guardrails.</text>
+</svg>

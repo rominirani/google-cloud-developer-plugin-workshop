@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrB3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrG3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#137333"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="520" fill="#f8fafc"/>
+  <text x="48" y="44" font-size="14" font-weight="700" fill="#137333" letter-spacing="1">PART 2: ON-DEMAND DISCOVERY (finding-google-skills v1.2.0)</text>
+  <text x="48" y="78" font-size="27" font-weight="700" fill="#0f172a">Why Only 5 Skills Are Bundled Out of 241 in the Catalog</text>
+
+  <!-- Box 1 -->
+  <rect x="48" y="122" width="218" height="224" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+  <text x="157" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#1a73e8">1. Always Local</text>
+  <text x="157" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">5 Bundled Core Skills</text>
+  <text x="157" y="216" text-anchor="middle" font-size="13" fill="#334155">recipe-onboarding</text>
+  <text x="157" y="240" text-anchor="middle" font-size="13" fill="#334155">recipe-auth</text>
+  <text x="157" y="264" text-anchor="middle" font-size="13" fill="#334155">gcloud safety</text>
+  <text x="157" y="288" text-anchor="middle" font-size="13" fill="#334155">developer-knowledge</text>
+  <text x="157" y="312" text-anchor="middle" font-size="13" fill="#334155">finding-google-skills</text>
+
+  <line x1="266" y1="234" x2="306" y2="234" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arrB3)"/>
+
+  <!-- Box 2 -->
+  <rect x="314" y="122" width="224" height="224" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <text x="426" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309">2. Routing Rule</text>
+  <text x="426" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">google-cloud-discovery.md</text>
+  <text x="426" y="220" text-anchor="middle" font-size="13.5" fill="#334155">Spotted a deeper topic?</text>
+  <text x="426" y="246" text-anchor="middle" font-size="13.5" fill="#334155">BigQuery, Pub/Sub,</text>
+  <text x="426" y="272" text-anchor="middle" font-size="13.5" fill="#334155">WAF, FinOps, or IAM?</text>
+  <text x="426" y="310" text-anchor="middle" font-size="13" font-weight="700" fill="#b45309">Never guess from memory.</text>
+
+  <line x1="538" y1="234" x2="578" y2="234" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arrB3)"/>
+
+  <!-- Box 3 -->
+  <rect x="586" y="122" width="224" height="224" rx="14" fill="#eff6ff" stroke="#1a73e8" stroke-width="2"/>
+  <text x="698" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#1a73e8">3. Ephemeral Fetch</text>
+  <text x="698" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">github.com/google/skills</text>
+  <text x="698" y="220" text-anchor="middle" font-size="13.5" fill="#334155">Reads live index.json</text>
+  <text x="698" y="246" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a73e8">241 total (215 Cloud)</text>
+  <text x="698" y="276" text-anchor="middle" font-size="13" fill="#334155">Saves 1-3 SKILL.md files</text>
+  <text x="698" y="298" text-anchor="middle" font-size="13" fill="#334155">into mktemp -d</text>
+
+  <line x1="810" y1="234" x2="850" y2="234" stroke="#137333" stroke-width="2.5" marker-end="url(#arrG3)"/>
+
+  <!-- Box 4 -->
+  <rect x="858" y="122" width="214" height="224" rx="14" fill="#ecfdf5" stroke="#137333" stroke-width="2"/>
+  <text x="965" y="156" text-anchor="middle" font-size="16" font-weight="700" fill="#137333">4. Apply &amp; Clean</text>
+  <text x="965" y="182" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Zero Disk Clutter</text>
+  <text x="965" y="220" text-anchor="middle" font-size="13.5" fill="#334155">Follows exact latest</text>
+  <text x="965" y="244" text-anchor="middle" font-size="13.5" fill="#334155">skill guidance for</text>
+  <text x="965" y="268" text-anchor="middle" font-size="13.5" fill="#334155">your task.</text>
+  <text x="965" y="308" text-anchor="middle" font-size="13" font-weight="700" fill="#137333">trap rm -rf deletes temp</text>
+
+  <!-- Bottom note -->
+  <rect x="48" y="384" width="1024" height="90" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="76" y="420" font-size="15" font-weight="700" fill="#0f172a">Paired with Developer Knowledge Remote MCP (developerknowledge.googleapis.com/mcp)</text>
+  <text x="76" y="448" font-size="14" fill="#475569">Skills teach repeatable cloud workflows; Remote MCP retrieves exact live official doc citations across 20+ Google developer sites.</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,1 L10,5 L0,9 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1120" height="580" fill="#f8fafc"/>
+  <text x="48" y="42" font-size="14" font-weight="700" fill="#1a73e8" letter-spacing="1">PART 2: GCLOUD SAFETY ENGINE (v1.0.6)</text>
+  <text x="48" y="76" font-size="27" font-weight="700" fill="#0f172a">Four-Step Guardrail Loop and Live 30.67x Token Reduction</text>
+
+  <!-- 4 Steps row -->
+  <rect x="48" y="106" width="234" height="162" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+  <rect x="48" y="106" width="234" height="40" rx="12" fill="#1a73e8"/>
+  <rect x="48" y="130" width="234" height="16" fill="#1a73e8"/>
+  <text x="165" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">1. Check Live Help</text>
+  <text x="165" y="176" text-anchor="middle" font-size="13.5" fill="#334155">Runs gcloud help first.</text>
+  <text x="165" y="200" text-anchor="middle" font-size="13.5" fill="#334155">Never guesses old flags</text>
+  <text x="165" y="224" text-anchor="middle" font-size="13.5" fill="#334155">like --min-scale.</text>
+
+  <line x1="282" y1="187" x2="310" y2="187" stroke="#475569" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <rect x="316" y="106" width="234" height="162" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+  <rect x="316" y="106" width="234" height="40" rx="12" fill="#1a73e8"/>
+  <rect x="316" y="130" width="234" height="16" fill="#1a73e8"/>
+  <text x="433" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">2. Trim List Output</text>
+  <text x="433" y="176" text-anchor="middle" font-size="13.5" fill="#334155">Probes --limit=1 first,</text>
+  <text x="433" y="200" text-anchor="middle" font-size="13.5" fill="#334155">then projects only needed</text>
+  <text x="433" y="224" text-anchor="middle" font-size="13.5" fill="#334155">fields via --format.</text>
+
+  <line x1="550" y1="187" x2="578" y2="187" stroke="#475569" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <rect x="584" y="106" width="234" height="162" rx="12" fill="#ffffff" stroke="#137333" stroke-width="2"/>
+  <rect x="584" y="106" width="234" height="40" rx="12" fill="#137333"/>
+  <rect x="584" y="130" width="234" height="16" fill="#137333"/>
+  <text x="701" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">3. Single Safe Command</text>
+  <text x="701" y="176" text-anchor="middle" font-size="13.5" fill="#334155">No &amp;&amp; or pipe chains.</text>
+  <text x="701" y="200" text-anchor="middle" font-size="13.5" fill="#334155">Always sets --quiet and</text>
+  <text x="701" y="224" text-anchor="middle" font-size="13.5" fill="#334155">explicit --project.</text>
+
+  <line x1="818" y1="187" x2="846" y2="187" stroke="#475569" stroke-width="2.5" marker-end="url(#arrDark)"/>
+
+  <rect x="852" y="106" width="220" height="162" rx="12" fill="#fef2f2" stroke="#c5221f" stroke-width="2"/>
+  <rect x="852" y="106" width="220" height="40" rx="12" fill="#c5221f"/>
+  <rect x="852" y="130" width="220" height="16" fill="#c5221f"/>
+  <text x="962" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">4. Denylist Gate</text>
+  <text x="962" y="176" text-anchor="middle" font-size="13.5" fill="#334155">Stops and asks approval</text>
+  <text x="962" y="200" text-anchor="middle" font-size="13.5" fill="#334155">before deletes, IAM edits,</text>
+  <text x="962" y="224" text-anchor="middle" font-size="13.5" fill="#334155">billing, or API enables.</text>
+
+  <!-- Live Benchmark Card -->
+  <rect x="48" y="302" width="1024" height="236" rx="16" fill="#0f172a"/>
+  <text x="80" y="340" font-size="13" font-weight="700" fill="#38bdf8" letter-spacing="0.8">MEASURED LIVE BENCHMARK IN ANTIGRAVITY (DEC 20, 2026 | 9 CLOUD RUN SERVICES)</text>
+
+  <!-- Left big stat -->
+  <text x="176" y="446" text-anchor="middle" font-size="68" font-weight="800" fill="#34d399">30.67x</text>
+  <text x="176" y="482" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">smaller CLI response</text>
+  <text x="176" y="506" text-anchor="middle" font-size="14" fill="#94a3b8">(96.7% fewer tokens)</text>
+
+  <!-- Right comparison bars -->
+  <text x="356" y="384" font-size="14" fill="#cbd5e1">Without Plugin: gcloud run services list --format=json</text>
+  <rect x="356" y="396" width="676" height="36" rx="8" fill="#f87171"/>
+  <text x="372" y="420" font-size="15" font-weight="700" fill="#0f172a">46,068 bytes  (~11,517 tokens)</text>
+
+  <text x="356" y="466" font-size="14" fill="#cbd5e1">With Plugin: --format="json(metadata.name,status.url)"</text>
+  <rect x="356" y="478" width="24" height="36" rx="6" fill="#34d399"/>
+  <text x="394" y="502" font-size="15" font-weight="700" fill="#34d399">1,502 bytes  (~375 tokens)   |   --limit=1 probe: 4,939 bytes</text>
+</svg>

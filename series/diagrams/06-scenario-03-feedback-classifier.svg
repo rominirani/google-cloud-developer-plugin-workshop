@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" height="100%" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="w3" x="-3%" y="-3%" width="106%" height="108%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1a73e8"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="460" fill="#f8fafc" rx="16"/>
+  <rect x="32" y="20" width="1136" height="66" rx="12" fill="#0f172a"/>
+  <text x="58" y="48" fill="#ffffff" font-size="20" font-weight="700">Scenario 3: Customer Feedback Classifier &amp; Live Log Detective</text>
+  <text x="58" y="72" fill="#94a3b8" font-size="13">Cloud Run + Gemini Structured JSON (google-genai SDK) + Partitioned BigQuery + Cloud Logging Triage</text>
+
+  <g filter="url(#w3)">
+    <rect x="32" y="116" width="248" height="214" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="32" y="116" width="248" height="42" rx="12" fill="#eff6ff"/>
+    <text x="50" y="142" fill="#1d4ed8" font-size="14" font-weight="700">1. Feedback Web App</text>
+    <text x="50" y="180" fill="#0f172a" font-size="12.5" font-weight="700">feedback-classifier (Cloud Run)</text>
+    <text x="50" y="202" fill="#334155" font-size="12">• Accepts customer reviews</text>
+    <text x="50" y="224" fill="#334155" font-size="12">• Emits JSON logs to stdout</text>
+    <text x="50" y="246" fill="#b91c1c" font-size="12" font-weight="600">• /api/simulate-error route</text>
+    <text x="50" y="266" fill="#334155" font-size="12">  for Log Detective lab</text>
+    <text x="50" y="302" fill="#1d4ed8" font-size="11.5" font-weight="600">Keyless attached SA</text>
+  </g>
+
+  <line x1="280" y1="223" x2="330" y2="223" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <g filter="url(#w3)">
+    <rect x="338" y="116" width="260" height="214" rx="12" fill="#ffffff" stroke="#8b5cf6" stroke-width="2"/>
+    <rect x="338" y="116" width="260" height="42" rx="12" fill="#f5f3ff"/>
+    <text x="356" y="142" fill="#6d28d9" font-size="14" font-weight="700">2. Gemini Structured JSON</text>
+    <text x="356" y="180" fill="#0f172a" font-size="12.5" font-weight="700">Current google-genai SDK</text>
+    <text x="356" y="202" fill="#334155" font-size="12">• Grounded via Dev Knowledge</text>
+    <text x="356" y="224" fill="#334155" font-size="12">• Pydantic response_schema:</text>
+    <text x="366" y="246" fill="#6d28d9" font-family="monospace" font-size="11.5">sentiment, category,</text>
+    <text x="366" y="264" fill="#6d28d9" font-family="monospace" font-size="11.5">urgency, summary</text>
+    <text x="356" y="302" fill="#6d28d9" font-size="11.5" font-weight="600">No deprecated SDK imports</text>
+  </g>
+
+  <line x1="598" y1="223" x2="648" y2="223" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <g filter="url(#w3)">
+    <rect x="656" y="116" width="250" height="214" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+    <rect x="656" y="116" width="250" height="42" rx="12" fill="#ecfdf5"/>
+    <text x="674" y="142" fill="#047857" font-size="14" font-weight="700">3. Partitioned BigQuery</text>
+    <text x="674" y="180" fill="#0f172a" font-size="12.5" font-weight="700">feedback_events table</text>
+    <text x="674" y="202" fill="#334155" font-size="12">• PARTITION BY event_date</text>
+    <text x="674" y="224" fill="#334155" font-size="12">• CLUSTER BY urgency, cat</text>
+    <text x="674" y="246" fill="#334155" font-size="12">• Cost-safe --dry_run SQL</text>
+    <text x="674" y="268" fill="#334155" font-size="12">• Live BigQuery Studio view</text>
+    <text x="674" y="302" fill="#047857" font-size="11.5" font-weight="600">Free-tier friendly</text>
+  </g>
+
+  <line x1="906" y1="223" x2="950" y2="223" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <g filter="url(#w3)">
+    <rect x="958" y="116" width="210" height="214" rx="12" fill="#ffffff" stroke="#ef4444" stroke-width="2"/>
+    <rect x="958" y="116" width="210" height="42" rx="12" fill="#fef2f2"/>
+    <text x="976" y="142" fill="#b91c1c" font-size="14" font-weight="700">4. Log Detective</text>
+    <text x="976" y="180" fill="#0f172a" font-size="12.5" font-weight="700">Cloud Logging (LQL)</text>
+    <text x="976" y="202" fill="#334155" font-size="12">• Trigger 500 error</text>
+    <text x="976" y="224" fill="#334155" font-size="12">• Filter severity&gt;=ERROR</text>
+    <text x="976" y="246" fill="#334155" font-size="12">• Mandatory --limit=5</text>
+    <text x="976" y="268" fill="#334155" font-size="12">• Pinpoint trace_code</text>
+    <text x="976" y="302" fill="#b91c1c" font-size="11.5" font-weight="600">Verified in Logs Explorer</text>
+  </g>
+
+  <rect x="32" y="356" width="1136" height="74" rx="10" fill="#0f172a"/>
+  <text x="58" y="384" fill="#38bdf8" font-size="12.5" font-weight="700">PLUGIN SKILLS EXERCISED: retrieving-developer-knowledge + gemini-api + bigquery-basics + bigquery-optimization + cloud-logging-query-generation</text>
+  <text x="58" y="408" fill="#e2e8f0" font-size="12.5">Guardrail checkpoints: verifies current google-genai SDK via live docs, checks BigQuery bytes with --dry_run, and caps log reads with --limit=5.</text>
+</svg>
