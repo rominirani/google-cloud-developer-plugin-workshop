@@ -106,6 +106,7 @@ def _list_items(limit: int = 20) -> list[dict[str, Any]]:
     return items
 
 
+@app.get("/health")
 @app.get("/healthz")
 async def healthz() -> dict[str, str]:
     mode = "cloud_storage" if os.environ.get("GCS_BUCKET_NAME") else "local_dry_run"

@@ -7,7 +7,7 @@ Picture an online shop that receives hundreds of customer feedback notes every d
 In this final workshop scenario, you will use the **Google Cloud Developer Plugin** (`google-cloud-developer`) to build a smart feedback pipeline AND practice real-world production debugging:
 
 1. A Cloud Run web app receives free-text customer reviews.
-2. **Gemini** (`gemini-2.5-flash` via the current `google-genai` SDK) converts each messy paragraph into a clean, guaranteed JSON record (`sentiment`, `category`, `urgency`, `summary`).
+2. **Gemini** (`gemini-4-hydrogen` via the current `google-genai` SDK on Vertex AI `global`) converts each messy paragraph into a clean, guaranteed JSON record (`sentiment`, `category`, `urgency`, `summary`).
 3. **BigQuery** stores every classified record in a cost-optimized, date-partitioned and clustered table (`customer_feedback.feedback_events`).
 4. **Live Log Detective ("Break and Debug"):** You click a controlled **"Simulate Error"** button on your live app, and ask your AI agent to write a Cloud Logging filter query, inspect the live logs, find your exact error trace code, and diagnose the root cause!
 
@@ -146,7 +146,7 @@ gcloud projects add-iam-policy-binding YOUR_PROJECT_ID \
 Consult the current Gemini API Python SDK guidance before writing code (make sure to use the modern google-genai SDK, NOT the deprecated google-generativeai package).
 Write a Python FastAPI app (main.py, requirements.txt, Dockerfile, test_scenario03.py):
 1. GET / renders a clean Customer Feedback form with two buttons: "Classify & Save" (calls POST /api/feedback) and a red "Simulate Error (Log Detective)" button (calls POST /api/simulate-error).
-2. POST /api/feedback calls gemini-2.5-flash via google.genai.Client (supporting keyless Vertex AI when GOOGLE_GENAI_USE_VERTEXAI=true, or a deterministic local dry-run fallback when unset) with response_mime_type="application/json" and a Pydantic schema FeedbackClassification (sentiment, category, urgency, summary).
+2. POST /api/feedback calls gemini-4-hydrogen via google.genai.Client (supporting keyless Vertex AI on location="global" when GOOGLE_GENAI_USE_VERTEXAI=true, or a deterministic local dry-run fallback when unset) with response_mime_type="application/json" and a Pydantic schema FeedbackClassification (sentiment, category, urgency, summary).
 3. Insert the classified row into BigQuery table customer_feedback.feedback_events and emit a structured JSON INFO log to stdout with event="feedback_classified".
 4. POST /api/simulate-error emits a structured JSON ERROR log with event="simulated_workshop_error", a unique trace_code (ERR-XXXXXX), reason="missing_bq_partition_column", and a troubleshooting hint, then returns HTTP 500.
 5. Run test_scenario03.py locally to verify structured classification, dry-run mode, and simulated error logging.
@@ -176,15 +176,14 @@ class FeedbackClassification(BaseModel):
 client = genai.Client(
     vertexai=True,
     project=proj,
-    location=os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"),
+    location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
 )
 resp = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model="gemini-4-hydrogen",
     contents=f"Classify this customer feedback into JSON:\n\n{review_text}",
     config=types.GenerateContentConfig(
         response_mime_type="application/json",
         response_schema=FeedbackClassification,
-        temperature=0.0,
     ),
 )
 result = FeedbackClassification.model_validate_json(resp.text)
@@ -205,9 +204,9 @@ SCENARIO 3 TESTS PASSED: Structured classification, dry-run sink, and simulated 
 Deploy this app to Cloud Run as service feedback-classifier in project YOUR_PROJECT_ID and region us-central1.
 Attach service account feedback-classifier-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com, set environment variables:
   GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID
-  GOOGLE_CLOUD_LOCATION=us-central1
+  GOOGLE_CLOUD_LOCATION=global
   GOOGLE_GENAI_USE_VERTEXAI=true
-  GEMINI_MODEL=gemini-2.5-flash
+  GEMINI_MODEL=gemini-4-hydrogen
   BQ_DATASET=customer_feedback
   BQ_TABLE=feedback_events
 Allow public access for workshop testing, set --max-instances=3, and submit 2 sample customer reviews (one urgent billing issue and one happy shipping review) to POST /api/feedback to confirm Gemini + BigQuery work live.
@@ -216,7 +215,7 @@ Allow public access for workshop testing, set --max-instances=3, and submit 2 sa
 #### Predict Before You Run
 - Does the deploy command require passing any API key or secret? **No!** Because `GOOGLE_GENAI_USE_VERTEXAI=true`, the `google-genai` SDK authenticates to Vertex AI using `feedback-classifier-sa` automatically.
 - What should the JSON response from `POST /api/feedback` show?
-  - `"classifier_mode": "gemini:gemini-2.5-flash"`
+  - `"classifier_mode": "gemini:gemini-4-hydrogen"`
   - `"sink": "bigquery:customer_feedback.feedback_events"`
   - `"classification": {"sentiment": "NEGATIVE", "category": "BILLING", "urgency": "HIGH", ...}`
 
@@ -227,7 +226,7 @@ gcloud run deploy feedback-classifier \
   --project=YOUR_PROJECT_ID \
   --region=us-central1 \
   --service-account="feedback-classifier-sa@YOUR_PROJECT_ID.iam.gserviceaccount.com" \
-  --set-env-vars="GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID,GOOGLE_CLOUD_LOCATION=us-central1,GOOGLE_GENAI_USE_VERTEXAI=true,GEMINI_MODEL=gemini-2.5-flash,BQ_DATASET=customer_feedback,BQ_TABLE=feedback_events" \
+  --set-env-vars="GOOGLE_CLOUD_PROJECT=YOUR_PROJECT_ID,GOOGLE_CLOUD_LOCATION=global,GOOGLE_GENAI_USE_VERTEXAI=true,GEMINI_MODEL=gemini-4-hydrogen,BQ_DATASET=customer_feedback,BQ_TABLE=feedback_events" \
   --allow-unauthenticated \
   --max-instances=3 \
   --quiet

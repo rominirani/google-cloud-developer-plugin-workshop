@@ -178,18 +178,20 @@ Use Google Cloud project YOUR_PROJECT_ID in region us-central1, keep everything 
 
 This scenario shows off three plugin wins in a single run:
 
-- **Zero deprecated SDK hallucinations:** Fetching the `gemini-api` skill steered the agent straight to `from google import genai` using keyless Vertex AI (`GOOGLE_GENAI_USE_VERTEXAI=true`, `gemini-2.5-flash`) with `roles/aiplatform.user` on `feedback-classifier-sa`, avoiding both the retired `google-generativeai` library and static `GEMINI_API_KEY` secrets.
+- **Zero deprecated SDK or legacy model hallucinations:** Fetching the `gemini-api` skill steered the agent straight to `from google import genai` (`google-genai>=3.8.0`) using **`gemini-4-hydrogen`** over keyless Vertex AI (`GOOGLE_GENAI_USE_VERTEXAI=true`, `GOOGLE_CLOUD_LOCATION=global`) with `roles/aiplatform.user` on `feedback-classifier-sa`, avoiding retired Gemini 2.5 models, the retired `google-generativeai` library, and static `GEMINI_API_KEY` secrets.
 - **Cost-safe BigQuery by default:** Fetching `bigquery-basics` and `bigquery-optimization` produced `customer_feedback.feedback_events` with `PARTITION BY event_date` and `CLUSTER BY urgency, category`, then ran `bq query --dry_run` before executing the 7-day summary query.
 - **Clean IAM split:** Granted `roles/aiplatform.user`, `roles/bigquery.dataEditor`, and `roles/bigquery.jobUser` with zero downloaded keys.
 
-Here is the real output captured from our live run:
+Here is the real output captured from our live `gemini-4-hydrogen` run:
 
 ```text
+GET /health -> {"status":"ok","service":"feedback-classifier"}
+
 Review 1 (Urgent Billing) ->
-{"status":"processed","event_id":"FB-D78AB125","classifier_mode":"gemini:gemini-2.5-flash","sink":"bigquery:customer_feedback.feedback_events","classification":{"sentiment":"NEGATIVE","category":"BILLING","urgency":"HIGH","summary":"Customer's credit card was charged twice for order #4412 and they are requesting an urgent refund."}}
+{"status":"processed","event_id":"FB-DED5FBE0","classifier_mode":"gemini:gemini-4-hydrogen","sink":"bigquery:customer_feedback.feedback_events","classification":{"sentiment":"NEGATIVE","category":"BILLING","urgency":"HIGH","summary":"Customer was charged twice for order #4412 and requests an urgent refund."}}
 
 Review 2 (Happy Shipping) ->
-{"status":"processed","event_id":"FB-1FEA5E6C","classifier_mode":"gemini:gemini-2.5-flash","sink":"bigquery:customer_feedback.feedback_events","classification":{"sentiment":"POSITIVE","category":"SHIPPING","urgency":"LOW","summary":"Customer loved the packaging and early delivery."}}
+{"status":"processed","event_id":"FB-164AB2EF","classifier_mode":"gemini:gemini-4-hydrogen","sink":"bigquery:customer_feedback.feedback_events","classification":{"sentiment":"POSITIVE","category":"SHIPPING","urgency":"LOW","summary":"Customer loved the packaging and noted that the order arrived two days early."}}
 
 bq query --dry_run ->
 Query successfully validated. Assuming the tables are not modified, running this query will process upper bound of 0 bytes of data.
@@ -205,7 +207,7 @@ Live 7-day summary query ->
 
 ### 1-Line Follow-Up 1: Break and Debug Live (Log Detective)
 
-Now click the red **Simulate Error** button on your live web page (or trigger `POST /api/simulate-error`, which returns `HTTP 500 {"detail":"Simulated error logged (ERR-6871AC)"}`), wait 15 seconds, and paste:
+Now click the red **Simulate Error** button on your live web page (or trigger `POST /api/simulate-error`, which returns `HTTP 500 {"detail":"Simulated error logged (ERR-2F64CC)"}`), wait 15 seconds, and paste:
 
 ```text
 Users just hit an HTTP 500 error on feedback-classifier in YOUR_PROJECT_ID. Pull the recent ERROR logs safely without flooding my terminal, find the exact trace_code, and explain the root cause.
@@ -215,7 +217,7 @@ The plugin fetches `cloud-logging-query-generation`, combines it with the `gclou
 
 ```text
 TIMESTAMP                    SEVERITY  TRACE_CODE  REASON                       HINT
-2026-12-21T10:26:27.225939Z  ERROR     ERR-6871AC  missing_bq_partition_column  Check BigQuery table schema and partition column event_date.
+2026-12-21T10:41:53.008189Z  ERROR     ERR-2F64CC  missing_bq_partition_column  Check BigQuery table schema and partition column event_date.
 ```
 
 ### 1-Line Follow-Up 2: Safe Cleanup
@@ -226,12 +228,13 @@ Clean up feedback-classifier, the customer_feedback BigQuery dataset, and feedba
 
 ---
 
-## Two Real-World Gotchas Caught During Our Live Run
+## Three Real-World Gotchas Caught During Our Live Run
 
 Testing everything live in a real project always surfaces sharp edges you will never see in slideware:
 
 1. **Google Cloud Run reserves `/healthz` on `*.run.app` URLs.** In Case 1, hitting `GET /` and `POST /api/upload` worked immediately, while `GET /healthz` returned a Google Frontend `404` page. If you want a public health check path on Cloud Run, use `/health` instead of `/healthz`.
 2. **Non-interactive IAM bindings require `--condition=None` on projects with existing IAM conditions.** When running `gcloud projects add-iam-policy-binding ... --quiet` in Case 2, `gcloud` rejected the command until `--condition=None` was passed explicitly. If your sandbox project has conditional IAM bindings, adding `--condition=None` keeps automation smooth.
+3. **Latest Gemini 4 and Gemini 3.x models on Vertex AI run on `GOOGLE_CLOUD_LOCATION=global`, not `us-central1`.** In Case 3, probing `gemini-4-hydrogen` and `gemini-3.8-flash` against `us-central1` returned `404`, while `location="global"` returned `200 OK` immediately. Also skip legacy `temperature=0.0` so modern Gemini models use their recommended default settings.
 
 ---
 

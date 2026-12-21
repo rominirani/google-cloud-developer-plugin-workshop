@@ -56,7 +56,7 @@ Each scenario runs 100% serverless with `--max-instances=3` cost caps and zero d
 | :--- | :--- | :--- | :--- | :--- |
 | **01** | **Community Event Photo and Receipt Wall** | Cloud Run, Cloud Storage (UBLA + Public Access Prevention), Dedicated IAM Service Account | `google-cloud-recipe-auth`, `gcloud`, `cloud-run-basics`, `google-cloud-storage-bucket-architect` | [Open Case 1](./scenarios/01-event-photo-wall/README.md) |
 | **02** | **Tea-Shop Order Intake and Kitchen Queue** | 2x Cloud Run (public `order-web` + private `kitchen-worker`), Pub/Sub (OIDC Push), Firestore, Cloud Monitoring (5xx Alert) | `retrieving-developer-knowledge`, `gcloud`, `google-cloud-solution-event-driven-decoupling`, `cloud-run-basics`, `cloud-run-alert-configuration` | [Open Case 2](./scenarios/02-tea-shop-order-queue/README.md) |
-| **03** | **Customer Feedback Classifier and Live Log Detective** | Cloud Run, Gemini `gemini-2.5-flash` (`google-genai` via keyless Vertex AI), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation` | [Open Case 3](./scenarios/03-feedback-classifier/README.md) |
+| **03** | **Customer Feedback Classifier and Live Log Detective** | Cloud Run, Gemini 4 Hydrogen (`gemini-4-hydrogen` via keyless Vertex AI `global`), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation` | [Open Case 3](./scenarios/03-feedback-classifier/README.md) |
 
 ---
 

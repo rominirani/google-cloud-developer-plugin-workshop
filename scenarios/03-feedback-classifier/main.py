@@ -92,19 +92,18 @@ def classify_with_gemini(review_text: str) -> tuple[FeedbackClassification, str]
             client = genai.Client(
                 vertexai=True,
                 project=proj,
-                location=os.environ.get("GOOGLE_CLOUD_LOCATION", "us-central1"),
+                location=os.environ.get("GOOGLE_CLOUD_LOCATION", "global"),
             )
         else:
             client = genai.Client(api_key=api_key)
 
-        model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        model_name = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
         resp = client.models.generate_content(
             model=model_name,
             contents=f"Classify this customer feedback into JSON:\n\n{review_text}",
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=FeedbackClassification,
-                temperature=0.0,
             ),
         )
         return FeedbackClassification.model_validate_json(resp.text), f"gemini:{model_name}"
@@ -153,6 +152,7 @@ def write_to_bigquery(row: dict[str, Any]) -> str:
     return f"bigquery:{dataset}.{table}"
 
 
+@app.get("/health")
 @app.get("/healthz")
 async def healthz() -> dict[str, str]:
     return {"status": "ok", "service": "feedback-classifier"}

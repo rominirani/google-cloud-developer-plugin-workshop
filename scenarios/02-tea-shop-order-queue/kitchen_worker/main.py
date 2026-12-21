@@ -51,6 +51,7 @@ def _cloud_project() -> str:
     return "" if proj in ("", "YOUR_PROJECT_ID", "PROJECT_ID") else proj
 
 
+@app.get("/health")
 @app.get("/healthz")
 async def healthz() -> dict[str, str]:
     return {"status": "ok", "service": "kitchen-worker"}
