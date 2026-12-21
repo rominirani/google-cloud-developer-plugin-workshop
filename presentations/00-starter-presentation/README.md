@@ -8,6 +8,6 @@ A 15-slide (+ 1 skipped appendix slide, 16 total), zero-assumption starter prese
 - **Offline Rendered Slides (PDF):** [slides.pdf](./slides.pdf)
 - **Slide-by-Slide Blueprint & Speaker Notes:** [SLIDE_BLUEPRINT.md](./SLIDE_BLUEPRINT.md)
 
-## Next Step in the Workshop
+## Next Step in the Series
 
-Once attendees install the plugin during Part 0, hand off directly to **[Part 1: Hands-On Workshop Scenarios Deck](../01-workshop-scenarios-deck/README.md)** and **[Scenario 01: Event Photo and Receipt Wall](../../scenarios/01-event-photo-wall/README.md)**.
+Once attendees install the plugin during Deck 1 (Parts 1 and 2), hand off directly to **[Deck 2: Intermediate Skills in Action (Auth, BigQuery & Cloud Run)](../01-workshop-scenarios-deck/README.md)** and then **[Deck 3: Advanced Ops (WAF) & Solution Architecture](../02-architect-and-day2-ops-deck/README.md)**. For extended multi-service workshop sessions, see the optional bonus labs in **[scenarios/](../../scenarios/01-event-photo-wall/README.md)**.
