@@ -3,9 +3,9 @@
 A practical run-of-show for speakers, Developer Advocates, GDEs, and community organizers delivering the **Google Cloud Developer Plugin (`google-cloud-developer` v1.1.26)** hands-on workshop.
 
 Everything you need is linked in this repository:
-- **Deck 1 (Starter Guide & Internals, 15 slides + 1 appendix):** [Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Offline PDF](./presentations/00-starter-presentation/slides.pdf) | [Speaker Notes](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md)
+- **Deck 1 (Starter Guide, 15 slides + 1 appendix):** [Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Offline PDF](./presentations/00-starter-presentation/slides.pdf) | [Speaker Notes](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) *(For workshops, present **Slides 1 to 5** and **10 to 13**; keep **Slides 6 to 9** and **Slide 16** optional for Q&A or deep-dive interest.)*
 - **Deck 2 (3 Real Apps, 1 Prompt Each, 8 slides):** [Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Offline PDF](./presentations/01-workshop-scenarios-deck/slides.pdf) | [Speaker Notes](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md)
-- **5-Part Written Guides:** [series/README.md](./series/README.md)
+- **Written Guides:** [series/README.md](./series/README.md) *(Hands-on core: Parts 1, 3, 4, and 5; **[Part 2: Under the Hood](./series/part-02-under-the-hood.md)** is optional additional reading.)*
 - **Tested Reference Apps & Local Tests:** [`scenarios/01-event-photo-wall`](./scenarios/01-event-photo-wall/README.md), [`scenarios/02-tea-shop-order-queue`](./scenarios/02-tea-shop-order-queue/README.md), [`scenarios/03-feedback-classifier`](./scenarios/03-feedback-classifier/README.md)
 
 ---
@@ -28,7 +28,7 @@ Sending a short checklist ahead of time saves 15 to 20 minutes of room troublesh
 - [ ] Run `gcloud config get-value project` in your own terminal to confirm you are on a clean sandbox project.
 - [ ] Open two browser tabs ready to share: **Google Cloud Console** (`console.cloud.google.com`) and the live **GitHub repo**.
 - [ ] Open **Deck 1** and **Deck 2** in presenter mode (or download the offline PDFs as a backup).
-- [ ] Keep **Deck 1, Slide 16** (`30.7x` CLI token-reduction benchmark) ready in appendix for Q&A.
+- [ ] Keep **Deck 1, Slides 6 to 9 & Slide 16** (how the plugin works under the hood and the `30.67x` CLI token-reduction benchmark) handy as optional Q&A backup if attendees ask about internals.
 - [ ] Verify outbound HTTPS access on venue Wi-Fi to `googleapis.com`, `docs.cloud.google.com`, and `raw.githubusercontent.com`.
 
 ---
@@ -47,14 +47,19 @@ Never explain new architecture concepts *while* attendees are typing prompts or 
 
 | Time | Block | Deck / Material | What Attendees Do & Sync Checkpoint |
 | :--- | :--- | :--- | :--- |
-| **0:00 to 0:30** *(30 min)* | **Act 1: Kickoff, Mental Models & Setup** | **Deck 1** (Slides 1 to 14) + [Part 1](./series/part-01-getting-started.md) & [Part 2](./series/part-02-under-the-hood.md) | Learn Harness vs. Plugin, `gcloud` safety loop, and 241 on-demand skills. Watch 5-min stage demo, install `google-cloud-developer`, and run 1 or 2 starter prompts (Slide 13). **Checkpoint:** Everyone gets a live docs answer or active project check. |
-| **0:30 to 1:00** *(30 min)* | **Act 2: Warm-Up Lab (Everyday GCP)** | [Part 3](./series/part-03-everyday-gcp-tasks.md) (screen + chat; no extra slides) | Run 5 bite-sized tasks (`Prompt -> What to Expect -> What to Check`): private UBLA GCS bucket, BigQuery `96B` `--dry_run` query, static Nginx site on Cloud Run (`/health`), compact 5-line Cloud Logging table, and IAM + Denylist cleanup. **Checkpoint:** Attendees share their live static Cloud Run URL in chat. |
-| **1:00 to 1:15** *(15 min)* | **Coffee Break** | None | Keep Part 3 link on screen for anyone catching up. |
-| **1:15 to 1:35** *(20 min)* | **Act 3A: Case 1 (Event Photo & Receipt Wall)** | **Deck 2** (Slides 1 to 3) + [Part 4](./series/part-04-three-real-apps-one-prompt-each.md) | Paste the **1 Upfront Prompt** in an empty folder. Approve 2 to 3 Denylist prompts. Verify private UBLA bucket, `0` keys in IAM, valid `.txt` upload, and HTTP `400` block on `.sh`. **Checkpoint:** Confirm `0` keys under IAM Service Accounts. |
+| **0:00 to 0:25** *(25 min)* | **Act 1: Kickoff, Mental Models & Setup** | **Deck 1** (**Slides 1 to 5**, then **10 to 13**) + [Part 1](./series/part-01-getting-started.md) | Learn Harness vs. Plugin and cross-harness portability, watch a quick 5-min stage demo, install `google-cloud-developer`, and run 1 or 2 starter prompts (Slide 13). *(Skip Slides 6 to 9 during live kickoff; share [Part 2](./series/part-02-under-the-hood.md) as optional reading.)* **Checkpoint:** Everyone gets a live docs answer or active project check. |
+| **0:25 to 0:55** *(30 min)* | **Act 2: Warm-Up Lab (Everyday GCP)** | [Part 3](./series/part-03-everyday-gcp-tasks.md) (screen + chat; no extra slides) | Run 5 bite-sized tasks (`Prompt -> What to Expect -> What to Check`): private UBLA GCS bucket, BigQuery `96B` `--dry_run` query, static Nginx site on Cloud Run (`/health`), compact 5-line Cloud Logging table, and IAM + Denylist cleanup. **Checkpoint:** Attendees share their live static Cloud Run URL in chat. |
+| **0:55 to 1:10** *(15 min)* | **Coffee Break** | None | Keep Part 3 link on screen for anyone catching up. |
+| **1:10 to 1:35** *(25 min)* | **Act 3A: Case 1 (Event Photo & Receipt Wall)** | **Deck 2** (Slides 1 to 3) + [Part 4](./series/part-04-three-real-apps-one-prompt-each.md) | Paste the **1 Upfront Prompt** in an empty folder. Approve 2 to 3 Denylist prompts. Verify private UBLA bucket, `0` keys in IAM, valid `.txt` upload, and HTTP `400` block on `.sh`. **Checkpoint:** Confirm `0` keys under IAM Service Accounts. |
 | **1:35 to 2:00** *(25 min)* | **Act 3B: Case 2 (Tea-Shop Order & Private Kitchen Queue)** | **Deck 2** (Slides 4 to 5) + [Part 4](./series/part-04-three-real-apps-one-prompt-each.md) | Paste the **1 Upfront Prompt** to deploy public `order-web`, private `kitchen-worker`, Pub/Sub OIDC push, Firestore, and 5xx alert. **High-energy checkpoint:** Direct `curl` to `kitchen-worker` returns **HTTP `403`**, and a Masala Chai order flips `RECEIVED -> READY` in Firestore (~4s). |
 | **2:00 to 2:25** *(25 min)* | **Act 3C: Case 3 (Feedback Classifier & Live Log Detective)** | **Deck 2** (Slides 6 to 7) + [Part 4](./series/part-04-three-real-apps-one-prompt-each.md) | Paste the **1 Upfront Prompt** using **Gemini 4 Hydrogen** (`gemini-4-hydrogen` on Vertex AI `global`, `google-genai>=3.8.0`) + partitioned BigQuery (`--dry_run`). **Finale checkpoint:** Click **Simulate Error**, wait 15s, and run the 1-line Log Detective prompt to isolate `ERR-XXXXXX`. |
 | **2:25 to 2:45** *(20 min)* | **Act 4: Hardening for Production (WAF Security & IAM Posture, $0)** | [Part 5](./series/part-05-waf-security-posture.md) (walk through live on Case 3) | Run `google-cloud-waf-security` on Case 3, answer the agent's consultant questions (public abuse, `customer_email` PII, Gemini SAIF), review the prioritized checklist, and run `iam-helper-for-code-aware-access` + read-only `gcloud` posture checks. **Checkpoint:** Compare prototype vs. P0/P1 production fixes. |
-| **2:45 to 3:00** *(15 min)* | **Act 5: Group Cleanup, Live Gotchas & Q&A** | **Deck 2** (Slide 8) + **Deck 1** (Slide 16) | Run the 1-line cleanup prompts together so **zero billable resources** remain. Highlight the 3 live gotchas on Deck 2 Slide 8 and open the floor for Q&A. |
+| **2:45 to 3:00** *(15 min)* | **Act 5: Group Cleanup, Live Gotchas & Q&A** | **Deck 2** (Slide 8) + Optional **Deck 1** (Slides 6 to 9, 16) | Run the 1-line cleanup prompts together so **zero billable resources** remain. Highlight the 3 live gotchas on Deck 2 Slide 8, share [Part 2](./series/part-02-under-the-hood.md) as optional take-home reading for anyone curious about internals, and open the floor for Q&A. |
+
+### Optional / Additional Reading: How the Plugin Works Under the Hood
+Workshop participants do **not** need to study plugin internals before building apps. Keep **[Part 2: Inside the Google Cloud Developer Plugin](./series/part-02-under-the-hood.md)** and **Deck 1, Slides 6 to 9 + Slide 16** as optional material:
+- **During the workshop:** Share the link to [Part 2](./series/part-02-under-the-hood.md) at wrap-up as additional reading for developers who want to inspect the `v1.1.26` folder layout, the 4-step `gcloud` safety loop, the live `30.67x` token benchmark, or how `finding-google-skills` loads from the 241-skill catalog.
+- **If an attendee asks "How does it actually work?" during Q&A:** Jump directly to **Deck 1, Slides 6 to 9** (and **Slide 16** for the token-reduction chart) without slowing down the main hands-on flow.
 
 ---
 
@@ -71,10 +76,10 @@ Use container build time to reinforce key habits instead of letting the room go 
 
 | Session Length | What to Present |
 | :--- | :--- |
-| **30-min Conference Talk** | **Deck 1 only** (Slides 1 to 15, live 5-min demo, Slide 16 in Q&A). |
-| **60-min Meetup / Webinar** | **Deck 1** (25 min) + **Part 3 Warm-Up** (20 min live) OR **Case 1** from **Deck 2** (25 min) + Q&A (10 min). |
-| **90-min Hands-On Lab** | **Deck 1** (25 min) + **Deck 2: Case 1 & Case 3** (50 min; covers Storage, Cloud Run, IAM, Gemini 4 Hydrogen, BigQuery, and Cloud Logging) + Cleanup & Q&A (15 min). Leave Case 2 and Part 5 as take-home guides. |
-| **3-Hour Full Workshop** | Full 5-Act agenda above (all 5 parts + both slide decks). |
+| **30-min Conference Talk** | **Deck 1 only** (Slides 1 to 15 including how the plugin works, live 5-min demo, Slide 16 in Q&A). |
+| **60-min Meetup / Webinar** | **Deck 1** (Slides 1 to 5 & 10 to 13, 20 min) + **Part 3 Warm-Up** (30 min live) OR **Case 1** from **Deck 2** (30 min) + Q&A (10 min). Keep Part 2 as optional reading. |
+| **90-min Hands-On Lab** | **Deck 1** (Slides 1 to 5 & 10 to 13, 20 min) + **Deck 2: Case 1 & Case 3** (55 min; covers Storage, Cloud Run, IAM, Gemini 4 Hydrogen, BigQuery, and Cloud Logging) + Cleanup & Q&A (15 min). Leave Part 2, Case 2, and Part 5 as optional take-home guides. |
+| **3-Hour Full Workshop** | Full 5-Act agenda above (Parts 1, 3, 4, and 5 live + both slide decks; Part 2 optional additional reading). |
 
 ---
 

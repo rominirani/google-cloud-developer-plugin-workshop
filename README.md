@@ -2,7 +2,7 @@
 
 A clean, zero-assumption learning kit for the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.26](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
 
-It moves step by step from zero-assumption mental models and plugin internals (Parts 1 and 2), to five quick everyday GCP tasks (Part 3), to three full 100% serverless Google Cloud apps built from one plain-English upfront prompt each (Part 4), and finally to hardening a prototype for production using the Well-Architected Security skill and code-aware IAM checks (Part 5).
+It moves step by step from zero-assumption mental models and setup (Part 1), to five quick everyday GCP tasks (Part 3), to three full 100% serverless Google Cloud apps built from one plain-English upfront prompt each (Part 4), and finally to hardening a prototype for production using the Well-Architected Security skill and code-aware IAM checks (Part 5). Part 2 (*How the Plugin Works Under the Hood*) is included as optional additional reading for workshops.
 
 > **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as our live example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting open plugins.
 
@@ -21,7 +21,7 @@ It moves step by step from zero-assumption mental models and plugin internals (P
 ├── series/
 │   ├── README.md                         # 5-Part Blog Series index (updated for v1.1.26)
 │   ├── part-01-getting-started.md        # Part 1: Mental models, 60-sec setup, first-time gcloud/auth & 4 starter prompts
-│   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
+│   ├── part-02-under-the-hood.md         # Part 2 (Optional Reading): gcloud 30.67x benchmark, guardrails & live discovery
 │   ├── part-03-everyday-gcp-tasks.md     # Part 3: 5 quick Day-1 tasks (GCS, BigQuery, static Cloud Run, Logging, IAM)
 │   ├── part-04-three-real-apps-one-prompt-each.md  # Part 4: 3 real live-verified apps, 1 upfront prompt each
 │   ├── part-05-waf-security-posture.md   # Part 5: Hardening Case 3 with WAF Security & Code/IAM posture checks ($0)
@@ -39,7 +39,7 @@ It moves step by step from zero-assumption mental models and plugin internals (P
 Read the full plain-English series verified live in Google Antigravity ([series/README.md](./series/README.md)):
 
 1. **[Part 1: Getting Started with the Google Cloud Developer Plugin](./series/part-01-getting-started.md)**
-2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
+2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)** *(Optional / Additional Reading for Workshops)*
 3. **[Part 3: Everyday Google Cloud With the Plugin: Storage, BigQuery, Cloud Run, Logging, and IAM](./series/part-03-everyday-gcp-tasks.md)**
 4. **[Part 4: Three Real Google Cloud Apps, One Prompt Each](./series/part-04-three-real-apps-one-prompt-each.md)**
 5. **[Part 5: From Prototype to Production: Reviewing Security Posture With the Well-Architected Skill](./series/part-05-waf-security-posture.md)**
