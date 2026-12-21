@@ -12,9 +12,9 @@ This five-part series starts from square one and walks you through everything wi
 
 - **Part 1 (this post):** Plain-English mental models (Agent Harness vs. Agent Plugin), 60-second setup, and your first four safe prompts.
 - **[Part 2](./part-02-under-the-hood.md):** Inside the plugin: how the `gcloud` safety engine, our live `30.67x` token reduction benchmark, keyless auth, and on-demand discovery across 241 catalog skills work.
-- **[Part 3](./part-03-hands-on-scenarios.md):** Three hands-on serverless project scenarios exercising 12+ Google Cloud skills end to end (including a BigQuery warm-up, IAM role separation, and full tested code on GitHub).
-- **[Part 4](./part-04-day2-skill-workouts.md):** Zero-infra Day-2 skill workouts on your existing code: Code-Aware IAM scanning, the full Well-Architected Triad (Security, Reliability, and Cost), Cloud Logging FinOps, and database selection.
-- **[Part 5](./part-05-solution-architecture.md):** From ambiguous idea to validated blueprint using the 4-phase Google Cloud Solution Architecture skill (`google-cloud-solution-architecture`).
+- **[Part 3](./part-03-intermediate-skills-in-action.md):** Intermediate Skills in Action: simple, prompt-driven Auth checks, BigQuery (`skills_tutorial.web_analytics`), and Cloud Run (`text-analyzer-api`).
+- **[Part 4](./part-04-advanced-ops-waf.md):** Advanced Ops: turning your agent into a Well-Architected Framework consultant across Security, Reliability, and Cost Optimization on one realistic workload.
+- **[Part 5](./part-05-solution-architecture.md):** Google Cloud Solution Architecture Skill: designing a real-time content analytics platform under $500/month across four simple phases.
 
 All companion slides, diagrams, and runnable apps live in the public repository: [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop).
 

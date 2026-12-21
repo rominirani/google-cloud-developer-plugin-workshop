@@ -2,7 +2,7 @@
 
 A complete, zero-assumption workshop kit for learning and practicing the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.26](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
 
-It starts from square one (explaining what an Agent Harness, an Agent Plugin, a Skill, a Rule, and MCP are in plain English) and moves into **three progressive, 100% serverless Google Cloud project scenarios** that participants build, inspect in the Google Cloud Console, and clean up safely by prompting their AI coding agent.
+It starts from square one (explaining what an Agent Harness, an Agent Plugin, a Skill, a Rule, and MCP are in plain English), walks through a simple, prompt-driven **5-part blog series and 3 companion slide decks** covering Setup, Internals, Auth + BigQuery + Cloud Run, Well-Architected Framework reviews, and 4-Phase Solution Architecture, and also includes **three optional bonus serverless workshop scenarios** for deeper hands-on sessions.
 
 > **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as the live workshop example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting the open plugin standard.
 
@@ -14,33 +14,33 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 .
 ├── presentations/
 │   ├── 00-starter-presentation/          # Deck 1: 15-slide (+ 1 appendix) starter & guardrail deck (Parts 1 & 2)
-│   ├── 01-workshop-scenarios-deck/       # Deck 2: 16-slide hands-on participant build deck (Part 3)
-│   └── 02-architect-and-day2-ops-deck/   # Deck 3: 12-slide Architects & Day-2 Ops deck (Parts 4 & 5)
+│   ├── 01-workshop-scenarios-deck/       # Deck 2: 10-slide Intermediate Skills deck (Part 3: Auth, BigQuery, Cloud Run)
+│   └── 02-architect-and-day2-ops-deck/   # Deck 3: 10-slide Advanced Ops (WAF) & Solution Architecture deck (Parts 4 & 5)
 ├── series/
 │   ├── README.md                         # 5-Part Blog Series index (updated for v1.1.26)
-│   ├── part-01-getting-started.md        # Part 1: Mental models, setup & 4 first prompts
+│   ├── part-01-getting-started.md        # Part 1: Mental models, setup, first-time gcloud/auth & 4 starter prompts
 │   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
-│   ├── part-03-hands-on-scenarios.md     # Part 3: BigQuery warm-up, IAM split & 3 serverless scenarios
-│   ├── part-04-day2-skill-workouts.md    # Part 4: Zero-infra Day-2 audits (IAM, Full WAF Triad, FinOps, DBs)
+│   ├── part-03-intermediate-skills-in-action.md  # Part 3: Prompt-driven Auth, BigQuery & Flask Cloud Run API
+│   ├── part-04-advanced-ops-waf.md       # Part 4: WAF Security, Reliability & Cost on an Internal Financial Dashboard
 │   ├── part-05-solution-architecture.md  # Part 5: 4-Phase Solution Architecture Skill (Media Analytics < $500/mo)
-│   └── diagrams/                         # 9 editable SVGs + 2x Retina PNGs
-└── scenarios/
-    ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
-    ├── 02-tea-shop-order-queue/          # Intermediate (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
-    └── 03-feedback-classifier/           # AI + Data + Ops (25 min): Cloud Run + Gemini + BigQuery + Cloud Logging
+│   └── diagrams/                         # 7 editable SVGs + 2x Retina PNGs
+└── scenarios/                            # Optional Bonus Hands-On Workshop Labs (deeper multi-service builds)
+    ├── 01-event-photo-wall/              # Bonus 01 (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
+    ├── 02-tea-shop-order-queue/          # Bonus 02 (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
+    └── 03-feedback-classifier/           # Bonus 03 (25 min): Cloud Run + Gemini + BigQuery + Cloud Logging
 ```
 
 ---
 
 ## 5-Part Blog Series (`v1.1.26`)
 
-Read the full plain-English tutorial series verified live in Google Antigravity ([series/README.md](./series/README.md)):
+Read the full plain-English, prompt-driven tutorial series verified live in Google Antigravity ([series/README.md](./series/README.md)):
 
 1. **[Part 1: Getting Started with the Google Cloud Developer Plugin](./series/part-01-getting-started.md)**
 2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
-3. **[Part 3: Hands-On Scenarios: Putting Specific Google Cloud Skills to Work](./series/part-03-hands-on-scenarios.md)**
-4. **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, Full WAF Triad, Logging FinOps, and Database Selection](./series/part-04-day2-skill-workouts.md)**
-5. **[Part 5: From Ambiguous Idea to Validated Blueprint: The Google Cloud Solution Architecture Skill](./series/part-05-solution-architecture.md)**
+3. **[Part 3: Intermediate Skills in Action: Auth, BigQuery, and Cloud Run](./series/part-03-intermediate-skills-in-action.md)**
+4. **[Part 4: Advanced Ops: Well-Architected Security, Reliability, and Cost Optimization](./series/part-04-advanced-ops-waf.md)**
+5. **[Part 5: Designing from Scratch: The Google Cloud Solution Architecture Skill](./series/part-05-solution-architecture.md)**
 
 ---
 
@@ -49,14 +49,14 @@ Read the full plain-English tutorial series verified live in Google Antigravity 
 | Order | Deck | Length | Live Google Slides | Offline PDF & Speaker Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Deck 1** | **Getting Started with the Google Cloud Developer Plugin** *(Parts 1 & 2)* | 15 slides + 1 appendix (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
-| **Deck 2** | **Hands-On Workshop: 3 Google Cloud Scenarios** *(Part 3)* | 16 slides (~70 min workshop) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
-| **Deck 3** | **Architects & Day-2 Ops with the Google Cloud Developer Plugin** *(Parts 4 & 5)* | 12 slides (~40 min session) | [Open in Google Slides](https://docs.google.com/presentation/d/1ti6W2jKiRLjkKOeGRunqmgSp70Y00lH2nZ-VhY0VmgM/edit) | [Overview](./presentations/02-architect-and-day2-ops-deck/README.md) / [slides.pdf](./presentations/02-architect-and-day2-ops-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/02-architect-and-day2-ops-deck/SLIDE_BLUEPRINT.md) |
+| **Deck 2** | **Intermediate Skills in Action: Auth, BigQuery & Cloud Run** *(Part 3)* | 10 slides (~25 min hands-on) | [Open in Google Slides](https://docs.google.com/presentation/d/1NcUKFA33mDa_HIKd9w6ZfwiHxhagMjSlUNKrqif46Zc/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
+| **Deck 3** | **Advanced Ops (WAF) & Solution Architecture** *(Parts 4 & 5)* | 10 slides (~30 min, $0 to run) | [Open in Google Slides](https://docs.google.com/presentation/d/1auNe4rBZ4hI41gDiygcFkqV42ZfMd19V4li_GeG5ooQ/edit) | [Overview](./presentations/02-architect-and-day2-ops-deck/README.md) / [slides.pdf](./presentations/02-architect-and-day2-ops-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/02-architect-and-day2-ops-deck/SLIDE_BLUEPRINT.md) |
 
 ---
 
-## Hands-On Workshop Scenarios
+## Optional Bonus Hands-On Workshop Labs (`scenarios/`)
 
-Every scenario runs strictly on serverless Google Cloud services with `--max-instances=3` cost caps and zero downloaded JSON private key files. Each folder includes a full step-by-step participant guide (`README.md`), an architecture diagram (`diagram.svg`), and tested fallback code with local automated tests.
+Finished Parts 1 through 5 and want deeper multi-service builds for an extended half-day workshop? Try these three optional serverless labs (companion 16-slide bonus workshop deck: [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit)). Every scenario runs strictly on serverless Google Cloud services with `--max-instances=3` cost caps and zero downloaded JSON private key files. Each folder includes a full step-by-step participant guide (`README.md`), an architecture diagram (`diagram.svg`), and tested fallback code with local automated tests.
 
 | # | Scenario | Time & Level | Google Cloud Services | Plugin Skills Used | Step-by-Step Guide & Code |
 | :--- | :--- | :--- | :--- | :--- | :--- |

@@ -167,4 +167,4 @@ Two subtle details in the latest upstream release are worth knowing before rolli
 
 ## What to Read Next
 
-Now that you know how the control plane works under the hood, let us put it to work on real applications. In **[Part 3: Hands-On Scenarios: Putting Specific Google Cloud Skills to Work](./part-03-hands-on-scenarios.md)**, we build and verify three progressive serverless Google Cloud projects end to end by prompting our plugin-equipped agent.
+Now that you know how the plugin works under the hood, let us put it to work with simple, prompt-driven examples. In **[Part 3: Intermediate Skills in Action: Auth, BigQuery, and Cloud Run](./part-03-intermediate-skills-in-action.md)**, we check authentication, build and query a BigQuery table, and deploy a small Flask API to Cloud Run using plain English alone.
