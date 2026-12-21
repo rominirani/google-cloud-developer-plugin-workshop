@@ -48,6 +48,26 @@ By the end of this 25-minute scenario, you will see how the Google Cloud Develop
 
 ---
 
+## Quick Start: The 1 Upfront Prompt
+
+Already have `google-cloud-developer` and `gcloud` installed? Start in an empty folder (`mkdir feedback-classifier && cd feedback-classifier`) and paste this single plain-English prompt:
+
+```text
+Build and deploy a Customer Feedback Classifier web app that accepts free-text customer reviews, uses Gemini (current Python SDK, structured JSON output with sentiment, category, urgency, and summary) to classify each review, and saves the results into a date-partitioned and clustered analytics table.
+
+Also include a POST /api/simulate-error endpoint that writes a structured JSON ERROR log with a unique trace_code (ERR-XXXXXX) and troubleshooting hint, then returns HTTP 500.
+
+Deploy the app, send two sample reviews (one urgent double-billing complaint and one happy early-delivery review), and run a 7-day summary query using a dry run first to check scanned bytes.
+
+Use Google Cloud project YOUR_PROJECT_ID in region us-central1, keep everything 100% serverless (scale to zero, max 3 instances), and never create static JSON keys or Gemini API keys.
+```
+
+Once live, click **Simulate Error** (or `POST /api/simulate-error`), wait 15 seconds, and follow up with: *"Users just hit an HTTP 500 error on feedback-classifier in YOUR_PROJECT_ID. Pull the recent ERROR logs safely without flooding my terminal, find the exact trace_code, and explain the root cause."* When finished, clean up with: *"Clean up feedback-classifier, the customer_feedback BigQuery dataset, and feedback-classifier-sa in project YOUR_PROJECT_ID."*
+
+Prefer a granular step-by-step breakdown? Keep reading below.
+
+---
+
 ## Step-by-Step Prompt Runbook
 
 Follow **Predict -> Prompt -> Inspect** for all six prompts below.

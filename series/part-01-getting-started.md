@@ -1,4 +1,4 @@
-# Getting Started with the Google Cloud Developer Plugin (Part 1 of 5)
+# Getting Started with the Google Cloud Developer Plugin (Part 1 of 3)
 
 *A plain-English guide to teaching any AI coding agent to work safely on Google Cloud, updated for `google-cloud-developer` v1.1.26.*
 
@@ -8,13 +8,11 @@ First, the model guesses outdated flags from old blog posts, inventing switches 
 
 Earlier this year, my [Google Cloud Skills Tutorial](https://medium.com/google-cloud/google-cloud-skills-tutorial-the-complete-guide-to-ai-powered-cloud-operations-7838fcc9541a) showed how portable Markdown instruction files from [`github.com/google/skills`](https://github.com/google/skills) could guide AI agents through Google Cloud tasks. Since then, Google Cloud has packaged those core skills, always-on routing rules, and live official documentation access into a single open, vendor-neutral package: the **Google Cloud Developer Plugin** (`google-cloud-developer`, currently at **`v1.1.26`**).
 
-This five-part series starts from square one and walks you through everything with real outputs verified live inside Google Antigravity:
+This three-part series starts from square one and walks you through everything with real outputs verified live inside Google Antigravity:
 
-- **Part 1 (this post):** Plain-English mental models (Agent Harness vs. Agent Plugin), 60-second setup, and your first four safe prompts.
+- **Part 1 (this post):** Plain-English mental models (Agent Harness vs. Agent Plugin), 60-second setup, first-time `gcloud` and login clarity, and your first four safe prompts.
 - **[Part 2](./part-02-under-the-hood.md):** Inside the plugin: how the `gcloud` safety engine, our live `30.67x` token reduction benchmark, keyless auth, and on-demand discovery across 241 catalog skills work.
-- **[Part 3](./part-03-intermediate-skills-in-action.md):** Intermediate Skills in Action: simple, prompt-driven Auth checks, BigQuery (`skills_tutorial.web_analytics`), and Cloud Run (`text-analyzer-api`).
-- **[Part 4](./part-04-advanced-ops-waf.md):** Advanced Ops: turning your agent into a Well-Architected Framework consultant across Security, Reliability, and Cost Optimization on one realistic workload.
-- **[Part 5](./part-05-solution-architecture.md):** Google Cloud Solution Architecture Skill: designing a real-time content analytics platform under $500/month across four simple phases.
+- **[Part 3](./part-03-three-real-apps-one-prompt-each.md):** Three real Google Cloud apps, one upfront prompt each (Event Photo Wall, Tea-Shop Order & Kitchen Queue, and Feedback Classifier & Live Log Detective), tested live end to end.
 
 All companion slides, diagrams, and runnable apps live in the public repository: [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop).
 

@@ -45,6 +45,26 @@ By the end of this 25-minute scenario, you will see how the Google Cloud Develop
 
 ---
 
+## Quick Start: The 1 Upfront Prompt
+
+Already have `google-cloud-developer` and `gcloud` installed? Start in an empty folder (`mkdir tea-shop-queue && cd tea-shop-queue`) and paste this single plain-English prompt:
+
+```text
+Build and deploy a decoupled Tea-Shop Order Intake system with two parts:
+1. A public order web app (Masala Chai, Matcha Latte, Earl Grey, Iced Lemon Tea, quantity 1 to 20) that saves new orders as RECEIVED in a serverless database and hands them off asynchronously so customers do not wait.
+2. A private background kitchen worker that rejects anonymous internet calls, processes each queued order via authenticated push delivery, and updates the order status to READY.
+
+After deploying, prove a direct anonymous curl to the private worker fails with HTTP 403, submit a real Masala Chai order to confirm it flips to READY, and generate a 5xx error alert policy (> 5% over 5 minutes) for the storefront.
+
+Use Google Cloud project YOUR_PROJECT_ID in region us-central1, keep everything 100% serverless (scale to zero, max 3 instances), and never create static JSON keys.
+```
+
+When finished verifying in Console, clean up with: *"Clean up all Google Cloud resources created for the Tea-Shop Queue in project YOUR_PROJECT_ID (us-central1), leaving my default Firestore database untouched."*
+
+Prefer a granular step-by-step breakdown? Keep reading below.
+
+---
+
 ## Step-by-Step Prompt Runbook
 
 Follow **Predict -> Prompt -> Inspect** at each step.

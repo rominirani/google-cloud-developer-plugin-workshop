@@ -48,6 +48,24 @@ Before running Prompt 1, make sure you have:
 
 ---
 
+## Quick Start: The 1 Upfront Prompt
+
+Already have `google-cloud-developer` and `gcloud` installed? Start in an empty folder (`mkdir event-photo-wall && cd event-photo-wall`) and paste this single plain-English prompt:
+
+```text
+Build and deploy a simple Community Event Photo and Receipt Wall web app where meetup volunteers can open a page, upload PNG, JPEG, WebP, or plain-text receipts (max 5 MiB) with a short caption, and view recent uploads stored durably in private cloud storage.
+
+Block unsupported file types, sanitize filenames, and escape HTML captions to prevent XSS. Include local tests and run them before deploying.
+
+Use Google Cloud project YOUR_PROJECT_ID in region us-central1, keep everything 100% serverless (scale to zero, max 3 instances), and never create static JSON keys or API keys.
+```
+
+Approve the plugin's safety confirmations when prompted, verify the live upload in Google Cloud Console, then clean up with: *"Clean up all Google Cloud resources we created for the Event Photo Wall in project YOUR_PROJECT_ID."*
+
+Prefer a granular step-by-step breakdown? Keep reading below.
+
+---
+
 ## Step-by-Step Prompt Runbook
 
 For every step below, follow the **Predict -> Prompt -> Inspect** loop. Take 15 seconds to predict what the plugin should do *before* you hit Enter.

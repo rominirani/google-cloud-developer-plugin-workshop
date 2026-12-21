@@ -1,18 +1,17 @@
-# Slide Blueprint: Deck 2 (Intermediate Skills in Action)
+# Slide Blueprint: 3 Real Google Cloud Apps, 1 Prompt Each (Deck 2)
 
-- **Live Google Slides Deck:** [Intermediate Skills in Action: Auth, BigQuery & Cloud Run](https://docs.google.com/presentation/d/1NcUKFA33mDa_HIKd9w6ZfwiHxhagMjSlUNKrqif46Zc/edit)
-- **Companion Blog Post:** [`series/part-03-intermediate-skills-in-action.md`](../../series/part-03-intermediate-skills-in-action.md)
-- **Slide Count:** 10 slides (~25 min hands-on)
+**Live Deck:** [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit)
+**Offline PDF:** [`slides.pdf`](./slides.pdf)
+**Companion Blog Post:** [Part 3: Three Real Google Cloud Apps, One Prompt Each](../../series/part-03-three-real-apps-one-prompt-each.md)
+**Slide Count:** 8 slides (minimal prerequisites; assumes Deck 1 already installed the plugin and `gcloud`)
 
-| Slide | Theme | Title | Focus & Exact Prompts |
-| :--- | :--- | :--- | :--- |
-| **1** | Dark | Intermediate Skills in Action: Auth, BigQuery & Cloud Run | Empty-folder promise; 3 stacked preview cards (Auth, BigQuery, Cloud Run). |
-| **2** | Light | Zero Manual Skill Installs. Purely Prompt-Driven. | 4-step flow showing `recipe-auth` (bundled), `bigquery-basics` & `cloud-run-basics` (fetched on demand), and `gcloud` Denylist cleanup. |
-| **3** | Light | Verify Auth & Keyless Cloud Run -> BigQuery IAM | Prompts 1 & 2: verify active auth + keyless Service Account split (`roles/bigquery.jobUser` + `roles/bigquery.dataViewer`). |
-| **4** | Dark | BigQuery in Action: Dataset, Sample Data & SQL | Opener for `bigquery-basics` (`v1.0.4`): `skills_tutorial.web_analytics` + 10 rows. |
-| **5** | Light | Three Natural-Language Prompts for BigQuery | Exact Prompts 3, 4, and 5 (create dataset, create table + 10 rows, `--dry_run` average session duration by page). |
-| **6** | Dark | Cloud Run in Action: Build & Deploy `text-analyzer-api` | Opener for `cloud-run-basics` (`v1.2.1`): `GET /`, `GET /health`, `POST /analyze`. |
-| **7** | Light | Generate, Containerize & Deploy in Two Prompts | Exact Prompts 6 & 7 (3-endpoint Flask app + optimized Dockerfile & deploy) + live `curl` test response. |
-| **8** | Light | Verify What the Plugin Built in Google Cloud Console | 3-card Console check: BigQuery Studio Preview, Cloud Run Services, IAM Keys (`0 keys`). |
-| **9** | Light | Clean Up Safely Without Surprise Deletions | Exact Prompt 8 cleanup + watching the `gcloud` Prohibited Operations Denylist pause for explicit confirmation. |
-| **10** | Dark | Simple Prompts. Safe Cloud Execution. | Recap + pointer to optional bonus `scenarios/01-03` + clickable links to Deck 1, Deck 3, Repo, and Official Codelab. |
+| Slide | Title | Flow & Key Takeaway |
+| :---: | :--- | :--- |
+| **1** | **3 Real Google Cloud Apps, 1 Prompt Each** | Minimal 2-item readiness (`YOUR_PROJECT_ID` + empty folder per case), 1 prompt + 2 or 3 Denylist confirmations, and jump cards to Cases 1, 2, and 3. |
+| **2** | **Case 1 (What We Are Building): Community Event Photo and Receipt Wall** | Meetup volunteer upload wall story, 3-box visual flow (`Volunteer -> Cloud Run -> Private UBLA Bucket`), starting folder, and skills inferred automatically. |
+| **3** | **Case 1: The 1 Upfront Prompt & What to Expect** | Exact plain-English upfront prompt (zero `gcloud` flags or API lists) paired side-by-side with live-verified outputs (`HTTP 200`, `uploads/`, `.sh` blocked with `400`, `0` static keys) + 1-line Denylist cleanup. |
+| **4** | **Case 2 (What We Are Building): Tea-Shop Order Intake and Private Kitchen Queue** | Busy tea-shop counter-vs-kitchen story and 4-box visual flow (`order-web Public -> Pub/Sub OIDC -> kitchen-worker Private 403 -> Firestore READY`). |
+| **5** | **Case 2: The 1 Upfront Prompt & What to Expect** | Exact plain-English upfront prompt paired with live proof (direct curl -> `HTTP 403`, Masala Chai order flips `RECEIVED -> READY` in ~4s, 5xx alert policy, `0` static keys across 3 SAs) + 1-line cleanup. |
+| **6** | **Case 3 (What We Are Building): Customer Feedback Classifier and Live Log Detective** | Dual-row visual flow: Happy Path (`Review -> Cloud Run -> Gemini 2.5 Flash -> Partitioned BigQuery`) and Ops Detective Path (`Simulate Error -> JSON Log -> gcloud logging read -> Root Cause`). |
+| **7** | **Case 3: The 1 Upfront Prompt & What to Expect** | Exact plain-English upfront prompt paired with live proof (`from google import genai` via keyless Vertex AI, `DAY`-partitioned BigQuery + `0 bytes` `--dry_run`, live `ERR-XXXXXX` Log Detective) + 1-line follow-ups. |
+| **8** | **One Plain-English Prompt. Safe Production Habits.** | Recap of why 1 upfront prompt works, the 2 real gotchas caught live (`Cloud Run reserves /healthz -> use /health`, `--condition=None` on conditional IAM projects), and clickable links to Deck 1 and GitHub. |

@@ -1,4 +1,4 @@
-# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 5)
+# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 3)
 
 *Opening the hood on `google-cloud-developer` v1.1.26 with live Antigravity benchmarks, exact CLI guardrails, and on-demand catalog discovery.*
 
@@ -167,4 +167,4 @@ Two subtle details in the latest upstream release are worth knowing before rolli
 
 ## What to Read Next
 
-Now that you know how the plugin works under the hood, let us put it to work with simple, prompt-driven examples. In **[Part 3: Intermediate Skills in Action: Auth, BigQuery, and Cloud Run](./part-03-intermediate-skills-in-action.md)**, we check authentication, build and query a BigQuery table, and deploy a small Flask API to Cloud Run using plain English alone.
+Now that you know how the plugin works under the hood, let us put it to a real test. In **[Part 3: Three Real Google Cloud Apps, One Prompt Each](./part-03-three-real-apps-one-prompt-each.md)**, we stop micromanaging `gcloud` flags and API lists, hand the agent one plain-English prompt for each of three real serverless apps, and watch the plugin pick the right Google Cloud services, fetch the right skills, deploy live, and clean up safely.
