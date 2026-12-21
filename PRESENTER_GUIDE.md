@@ -5,23 +5,26 @@ A practical run-of-show for speakers, Developer Advocates, GDEs, and community o
 Everything you need is linked in this repository:
 - **Deck 1 (Starter Guide, 15 slides + 1 appendix):** [Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Offline PDF](./presentations/00-starter-presentation/slides.pdf) | [Speaker Notes](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) *(For workshops, present **Slides 1 to 5** and **10 to 13**; keep **Slides 6 to 9** and **Slide 16** optional for Q&A or deep-dive interest.)*
 - **Deck 2 (3 Real Apps, 1 Prompt Each, 8 slides):** [Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Offline PDF](./presentations/01-workshop-scenarios-deck/slides.pdf) | [Speaker Notes](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md)
-- **Written Guides:** [series/README.md](./series/README.md) *(Hands-on core: Parts 1, 3, 4, and 5; **[Part 2: Under the Hood](./series/part-02-under-the-hood.md)** is optional additional reading.)*
-- **Tested Reference Apps & Local Tests:** [`scenarios/01-event-photo-wall`](./scenarios/01-event-photo-wall/README.md), [`scenarios/02-tea-shop-order-queue`](./scenarios/02-tea-shop-order-queue/README.md), [`scenarios/03-feedback-classifier`](./scenarios/03-feedback-classifier/README.md)
+- **Written Guides:** [series/README.md](./series/README.md) *(Hands-on core: Parts 1, 3, 4, and 5; **[Part 2: Under the Hood](./series/part-02-under-the-hood.md)** and **[Part 6: Full 6-Pillar WAF Architecture (FestPass)](./series/part-06-waf-solution-architecture.md)** are optional additional reading / architect tracks.)*
+- **Tested Reference Apps & Local Tests:** [`scenarios/01-event-photo-wall`](./scenarios/01-event-photo-wall/README.md), [`scenarios/02-tea-shop-order-queue`](./scenarios/02-tea-shop-order-queue/README.md), [`scenarios/03-feedback-classifier`](./scenarios/03-feedback-classifier/README.md), and optional [`scenarios/04-festpass-waf-architecture`](./scenarios/04-festpass-waf-architecture/README.md)
 
 ---
 
 ## 1. Pre-Session Prep (Send Attendees 24 Hours Before)
 
-Sending a short checklist ahead of time saves 15 to 20 minutes of room troubleshooting on workshop day. Ask attendees to arrive with:
+Attendees do **not** have to install `gcloud` manually just to use the plugin. If someone arrives with only an Agent Harness and the `google-cloud-developer` plugin, prompting *"Help me get started on Google Cloud"* lets the plugin check `which gcloud`, ask explicit confirmation (per its Denylist), install `gcloud` for them, and guide them to run browser sign-in (`gcloud auth login` and `gcloud auth application-default login`).
+
+For **large live workshops (25+ people on shared venue Wi-Fi)**, sending this short checklist ahead of time is an optional time-saver so 50 laptops are not downloading the ~150 MB Google Cloud SDK simultaneously during Act 1:
 
 1. **A sandbox Google Cloud project (`YOUR_PROJECT_ID`)** with billing enabled (avoid production projects).
-2. **`gcloud` CLI installed and signed in:**
+2. **Their preferred Agent Harness installed:** Google Antigravity (used as our live stage example), Claude Code, or Codex CLI.
+3. **Optional Wi-Fi time-saver (`gcloud` pre-installed & signed in):** If you want to skip the live SDK download on conference Wi-Fi, install `gcloud` ahead of time and run:
    ```bash
    gcloud auth login
    gcloud auth application-default login
    gcloud config set project YOUR_PROJECT_ID
    ```
-3. **Their preferred Agent Harness installed:** Google Antigravity (used as our live stage example), Claude Code, or Codex CLI.
+   *(If an attendee skips this step, no problem: the plugin can install `gcloud` for them with consent during Act 1, and only the browser OAuth click needs the human.)*
 4. **This repo bookmarked** (`github.com/rominirani/google-cloud-developer-plugin-workshop`) for copy-paste prompts and fallback code.
 
 ### Presenter Pre-Flight Checklist (15 Minutes Before Doors Open)
@@ -47,7 +50,7 @@ Never explain new architecture concepts *while* attendees are typing prompts or 
 
 | Time | Block | Deck / Material | What Attendees Do & Sync Checkpoint |
 | :--- | :--- | :--- | :--- |
-| **0:00 to 0:25** *(25 min)* | **Act 1: Kickoff, Mental Models & Setup** | **Deck 1** (**Slides 1 to 5**, then **10 to 13**) + [Part 1](./series/part-01-getting-started.md) | Learn Harness vs. Plugin and cross-harness portability, watch a quick 5-min stage demo, install `google-cloud-developer`, and run 1 or 2 starter prompts (Slide 13). *(Skip Slides 6 to 9 during live kickoff; share [Part 2](./series/part-02-under-the-hood.md) as optional reading.)* **Checkpoint:** Everyone gets a live docs answer or active project check. |
+| **0:00 to 0:25** *(25 min)* | **Act 1: Kickoff, Mental Models & Setup** | **Deck 1** (**Slides 1 to 5**, then **10 to 13**) + [Part 1](./series/part-01-getting-started.md) | Learn Harness vs. Plugin and cross-harness portability, watch a quick 5-min stage demo, install `google-cloud-developer`, and run 1 or 2 starter prompts (Slide 13). Anyone without `gcloud` runs *"Help me get started on Google Cloud"* so the plugin installs `gcloud` with consent and guides browser OAuth login. *(Skip Slides 6 to 9 during live kickoff; share [Part 2](./series/part-02-under-the-hood.md) as optional reading.)* **Checkpoint:** Everyone gets a live docs answer or active project check. |
 | **0:25 to 0:55** *(30 min)* | **Act 2: Warm-Up Lab (Everyday GCP)** | [Part 3](./series/part-03-everyday-gcp-tasks.md) (screen + chat; no extra slides) | Run 5 bite-sized tasks (`Prompt -> What to Expect -> What to Check`): private UBLA GCS bucket, BigQuery `96B` `--dry_run` query, static Nginx site on Cloud Run (`/health`), compact 5-line Cloud Logging table, and IAM + Denylist cleanup. **Checkpoint:** Attendees share their live static Cloud Run URL in chat. |
 | **0:55 to 1:10** *(15 min)* | **Coffee Break** | None | Keep Part 3 link on screen for anyone catching up. |
 | **1:10 to 1:35** *(25 min)* | **Act 3A: Case 1 (Event Photo & Receipt Wall)** | **Deck 2** (Slides 1 to 3) + [Part 4](./series/part-04-three-real-apps-one-prompt-each.md) | Paste the **1 Upfront Prompt** in an empty folder. Approve 2 to 3 Denylist prompts. Verify private UBLA bucket, `0` keys in IAM, valid `.txt` upload, and HTTP `400` block on `.sh`. **Checkpoint:** Confirm `0` keys under IAM Service Accounts. |
@@ -56,10 +59,10 @@ Never explain new architecture concepts *while* attendees are typing prompts or 
 | **2:25 to 2:45** *(20 min)* | **Act 4: Hardening for Production (WAF Security & IAM Posture, $0)** | [Part 5](./series/part-05-waf-security-posture.md) (walk through live on Case 3) | Run `google-cloud-waf-security` on Case 3, answer the agent's consultant questions (public abuse, `customer_email` PII, Gemini SAIF), review the prioritized checklist, and run `iam-helper-for-code-aware-access` + read-only `gcloud` posture checks. **Checkpoint:** Compare prototype vs. P0/P1 production fixes. |
 | **2:45 to 3:00** *(15 min)* | **Act 5: Group Cleanup, Live Gotchas & Q&A** | **Deck 2** (Slide 8) + Optional **Deck 1** (Slides 6 to 9, 16) | Run the 1-line cleanup prompts together so **zero billable resources** remain. Highlight the 3 live gotchas on Deck 2 Slide 8, share [Part 2](./series/part-02-under-the-hood.md) as optional take-home reading for anyone curious about internals, and open the floor for Q&A. |
 
-### Optional / Additional Reading: How the Plugin Works Under the Hood
-Workshop participants do **not** need to study plugin internals before building apps. Keep **[Part 2: Inside the Google Cloud Developer Plugin](./series/part-02-under-the-hood.md)** and **Deck 1, Slides 6 to 9 + Slide 16** as optional material:
-- **During the workshop:** Share the link to [Part 2](./series/part-02-under-the-hood.md) at wrap-up as additional reading for developers who want to inspect the `v1.1.26` folder layout, the 4-step `gcloud` safety loop, the live `30.67x` token benchmark, or how `finding-google-skills` loads from the 241-skill catalog.
-- **If an attendee asks "How does it actually work?" during Q&A:** Jump directly to **Deck 1, Slides 6 to 9** (and **Slide 16** for the token-reduction chart) without slowing down the main hands-on flow.
+### Optional Tracks & Additional Reading (Take-Home / Q&A)
+Workshop participants do **not** need to study plugin internals or full multi-pillar Terraform blueprints during the 3-hour session. Share these two optional tracks at wrap-up:
+- **[Part 2: How the Plugin Works Under the Hood](./series/part-02-under-the-hood.md)** + **Deck 1, Slides 6 to 9 & Slide 16:** For developers who want to inspect the `v1.1.26` folder layout, the 4-step `gcloud` safety loop, the `30.67x` token-reduction benchmark, or how `finding-google-skills` fetches from the 241-skill catalog. (Jump to Deck 1 Slides 6 to 9 or Slide 16 during Q&A if anyone asks *"How does it work?"*.)
+- **[Part 6 (Architect Track): Full 6-Pillar WAF Design & Build (FestPass)](./series/part-06-waf-solution-architecture.md)** + [`scenarios/04-festpass-waf-architecture/`](./scenarios/04-festpass-waf-architecture/README.md): For architects and team leads who want to see `google-cloud-solution-architecture` (`v1.0.10`) + all six `google-cloud-waf-*` skills catch requirement contradictions upfront, generate Terraform IaC (with toggleable Cloud Armor & Cloud CDN), and live-verify atomic last-seat locking, idempotency, Pub/Sub Dead-Letter Topic recovery, and GCS lifecycle tiering.
 
 ---
 

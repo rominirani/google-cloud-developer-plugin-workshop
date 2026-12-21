@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137333"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="560" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="22" width="1140" height="68" rx="14" fill="#0f172a"/>
+  <text x="56" y="52" fill="#ffffff" font-size="22" font-weight="700">Part 6 (Optional): FestPass Well-Architected Serverless Architecture</text>
+  <text x="56" y="75" fill="#94a3b8" font-size="13.5">Designed with google-cloud-solution-architecture (v1.0.10) + all 6 Google Cloud WAF pillar skills (zero GKE, zero static keys)</text>
+
+  <!-- Row 1: Request & Checkout Flow -->
+  <!-- Box 1: Buyer + Production Edge Toggle -->
+  <rect x="30" y="114" width="246" height="170" rx="14" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="30" y="114" width="246" height="38" rx="12" fill="#f1f5f9"/>
+  <text x="48" y="138" fill="#0f172a" font-size="14" font-weight="700">1. Edge &amp; Bot Protection</text>
+  <text x="48" y="172" fill="#0f172a" font-size="13" font-weight="700">Mobile / Web Buyers</text>
+  <text x="48" y="194" fill="#334155" font-size="12">• Global External LB (Terraform)</text>
+  <text x="48" y="214" fill="#334155" font-size="12">• Cloud Armor (100 req/min/IP)</text>
+  <text x="48" y="234" fill="#334155" font-size="12">• Cloud CDN static event cache</text>
+  <rect x="46" y="248" width="214" height="24" rx="6" fill="#eff6ff"/>
+  <text x="56" y="264" fill="#1a73e8" font-size="11" font-weight="700">WAF: Security + Performance</text>
+
+  <line x1="276" y1="199" x2="314" y2="199" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+  <!-- Box 2: Checkout Cloud Run -->
+  <rect x="322" y="114" width="268" height="170" rx="14" fill="#eff6ff" stroke="#1a73e8" stroke-width="2.2"/>
+  <rect x="322" y="114" width="268" height="38" rx="12" fill="#1a73e8"/>
+  <text x="340" y="138" fill="#ffffff" font-size="14" font-weight="700">2. festpass-checkout (Run)</text>
+  <text x="340" y="172" fill="#0f172a" font-size="12.5" font-weight="700">Atomic Checkout &amp; Deduplication</text>
+  <text x="340" y="194" fill="#334155" font-size="12">• Scale to zero (max=3 sandbox)</text>
+  <text x="340" y="214" fill="#334155" font-size="12">• Idempotency-Key replay (200)</text>
+  <text x="340" y="234" fill="#334155" font-size="12">• SA: festpass-checkout-sa</text>
+  <rect x="338" y="248" width="236" height="24" rx="6" fill="#ffffff"/>
+  <text x="348" y="264" fill="#1a73e8" font-size="11" font-weight="700">WAF: Reliability + Sustainability</text>
+
+  <line x1="590" y1="199" x2="628" y2="199" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+  <!-- Box 3: Pub/Sub Topic + Backoff + DLQ -->
+  <rect x="636" y="114" width="246" height="170" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2.2"/>
+  <rect x="636" y="114" width="246" height="38" rx="12" fill="#fef3c7"/>
+  <text x="654" y="138" fill="#92400e" font-size="14" font-weight="700">3. Pub/Sub Rail + DLQ</text>
+  <text x="654" y="172" fill="#0f172a" font-size="12.5" font-weight="700">Topic: festpass-bookings</text>
+  <text x="654" y="194" fill="#334155" font-size="12">• OIDC Push (festpass-pubsub-sa)</text>
+  <text x="654" y="214" fill="#334155" font-size="12">• Exponential backoff (10s to 600s)</text>
+  <text x="654" y="234" fill="#b45309" font-size="12" font-weight="700">• 5 fails -&gt; festpass-bookings-dlq</text>
+  <rect x="652" y="248" width="214" height="24" rx="6" fill="#ffffff"/>
+  <text x="662" y="264" fill="#b45309" font-size="11" font-weight="700">WAF: Reliability (Zero Lost Orders)</text>
+
+  <line x1="882" y1="199" x2="920" y2="199" stroke="#137333" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+  <!-- Box 4: Private Worker -->
+  <rect x="928" y="114" width="242" height="170" rx="14" fill="#ecfdf5" stroke="#137333" stroke-width="2.2"/>
+  <rect x="928" y="114" width="242" height="38" rx="12" fill="#137333"/>
+  <text x="946" y="138" fill="#ffffff" font-size="14" font-weight="700">4. Private Pass Worker</text>
+  <text x="946" y="172" fill="#0f172a" font-size="12.5" font-weight="700">festpass-worker (Cloud Run)</text>
+  <text x="946" y="194" fill="#334155" font-size="12">• --no-allow-unauthenticated</text>
+  <text x="946" y="214" fill="#334155" font-size="12">• Anonymous curl -&gt; HTTP 403</text>
+  <text x="946" y="234" fill="#334155" font-size="12">• SA: festpass-worker-sa</text>
+  <rect x="944" y="248" width="210" height="24" rx="6" fill="#ffffff"/>
+  <text x="954" y="264" fill="#137333" font-size="11" font-weight="700">WAF: Security (Least Privilege)</text>
+
+  <!-- Vertical Connectors from Row 1 to Row 2 -->
+  <line x1="456" y1="284" x2="456" y2="328" stroke="#1a73e8" stroke-width="2.2" marker-end="url(#arrB)"/>
+  <line x1="759" y1="284" x2="759" y2="328" stroke="#b45309" stroke-width="2.2" stroke-dasharray="5,4" marker-end="url(#arrR)"/>
+  <line x1="1049" y1="284" x2="1049" y2="328" stroke="#137333" stroke-width="2.2" marker-end="url(#arrG)"/>
+
+  <!-- Row 2: State, DLQ Inspector, Lifecycle Bucket & Governance -->
+  <!-- Box 5: Firestore Atomic State -->
+  <rect x="30" y="336" width="560" height="120" rx="14" fill="#ffffff" stroke="#1a73e8" stroke-width="2"/>
+  <rect x="30" y="336" width="560" height="34" rx="12" fill="#eff6ff"/>
+  <text x="48" y="358" fill="#1a73e8" font-size="13.5" font-weight="700">5. Firestore Native (ACID Transactions) + Operational Excellence Plane</text>
+  <text x="48" y="388" fill="#0f172a" font-size="12.5" font-weight="700">Atomic Seat Lock:</text>
+  <text x="166" y="388" fill="#334155" font-size="12.5">2 simultaneous buyers for last seat -&gt; strictly 1x 201 + 1x 409 Sold Out</text>
+  <text x="48" y="412" fill="#0f172a" font-size="12.5" font-weight="700">Observability:</text>
+  <text x="142" y="412" fill="#334155" font-size="12.5">Structured JSON logs (booking_id) + Golden Signals 5xx Alert Policy</text>
+  <text x="48" y="436" fill="#0f172a" font-size="12.5" font-weight="700">Cost Labels:</text>
+  <text x="132" y="436" fill="#334155" font-size="12.5">env=sandbox, team=ticketing, app=festpass on every cloud resource</text>
+
+  <!-- Box 6: DLQ Subscription -->
+  <rect x="614" y="336" width="268" height="120" rx="14" fill="#fffbeb" stroke="#b45309" stroke-width="2"/>
+  <rect x="614" y="336" width="268" height="34" rx="12" fill="#fef3c7"/>
+  <text x="632" y="358" fill="#92400e" font-size="13.5" font-weight="700">6. Dead-Letter Recovery</text>
+  <text x="632" y="388" fill="#0f172a" font-size="12.5" font-weight="700">festpass-dlq-sub (Pull)</text>
+  <text x="632" y="410" fill="#334155" font-size="12">Captures poison/failed passes</text>
+  <text x="632" y="432" fill="#334155" font-size="12">for safe inspection &amp; replay.</text>
+
+  <!-- Box 7: Private GCS Pass Vault -->
+  <rect x="906" y="336" width="264" height="120" rx="14" fill="#ecfdf5" stroke="#137333" stroke-width="2"/>
+  <rect x="906" y="336" width="264" height="34" rx="12" fill="#d1fae5"/>
+  <text x="924" y="358" fill="#065f46" font-size="13.5" font-weight="700">7. Lifecycle Pass Vault (GCS)</text>
+  <text x="924" y="388" fill="#0f172a" font-size="12.5" font-weight="700">UBLA + Public Access Enforced</text>
+  <text x="924" y="410" fill="#334155" font-size="12">30d Nearline -&gt; 90d Archive -&gt; 365d Del</text>
+  <text x="924" y="432" fill="#065f46" font-size="11.5" font-weight="700">WAF: Cost Optimization + Sustainability</text>
+
+  <!-- Footer Strip: 6 WAF Pillars Bar -->
+  <rect x="30" y="480" width="1140" height="58" rx="12" fill="#0f172a"/>
+  <text x="56" y="505" fill="#34d399" font-size="13" font-weight="700">ALL 6 WAF PILLARS CODIFIED IN TERRAFORM (infra/main.tf) + LIVE-VERIFIED IN SANDBOX</text>
+  <text x="56" y="525" fill="#cbd5e1" font-size="12.5">Phase 1 catches Cost vs. Reliability contradictions upfront; Phase 2 maps all 6 WAF skills; Phase 3 validates locally &amp; live.</text>
+</svg>

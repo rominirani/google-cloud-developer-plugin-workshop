@@ -2,7 +2,7 @@
 
 A clean, zero-assumption learning kit for the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.26](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
 
-It moves step by step from zero-assumption mental models and setup (Part 1), to five quick everyday GCP tasks (Part 3), to three full 100% serverless Google Cloud apps built from one plain-English upfront prompt each (Part 4), and finally to hardening a prototype for production using the Well-Architected Security skill and code-aware IAM checks (Part 5). Part 2 (*How the Plugin Works Under the Hood*) is included as optional additional reading for workshops.
+It moves step by step from zero-assumption mental models and setup (Part 1), to five quick everyday GCP tasks (Part 3), to three full 100% serverless Google Cloud apps built from one plain-English upfront prompt each (Part 4), and finally to hardening a prototype for production using the Well-Architected Security skill and code-aware IAM checks (Part 5). Two optional tracks are included for readers going deeper: **Part 2** (*How the Plugin Works Under the Hood*) and **Part 6** (*Architecting FestPass From Day 1 With All 6 WAF Pillars*).
 
 > **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as our live example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting open plugins.
 
@@ -25,11 +25,13 @@ It moves step by step from zero-assumption mental models and setup (Part 1), to 
 │   ├── part-03-everyday-gcp-tasks.md     # Part 3: 5 quick Day-1 tasks (GCS, BigQuery, static Cloud Run, Logging, IAM)
 │   ├── part-04-three-real-apps-one-prompt-each.md  # Part 4: 3 real live-verified apps, 1 upfront prompt each
 │   ├── part-05-waf-security-posture.md   # Part 5: Hardening Case 3 with WAF Security & Code/IAM posture checks ($0)
-│   └── diagrams/                         # 8 editable SVGs + 2x Retina PNGs
+│   ├── part-06-waf-solution-architecture.md  # Part 6 (Optional Architect Track): Full 6-pillar WAF FestPass design & build
+│   └── diagrams/                         # 9 editable SVGs + 2x Retina PNGs
 └── scenarios/                            # Tested reference apps, step-by-step guides & local automated tests
     ├── 01-event-photo-wall/              # Case 1: Cloud Run + Private UBLA Bucket + Keyless IAM
     ├── 02-tea-shop-order-queue/          # Case 2: 2x Cloud Run (403 Wall) + Pub/Sub OIDC + Firestore + 5xx Alert
-    └── 03-feedback-classifier/           # Case 3: Cloud Run + Gemini 4 Hydrogen (global) + Partitioned BigQuery + Logging
+    ├── 03-feedback-classifier/           # Case 3: Cloud Run + Gemini 4 Hydrogen (global) + Partitioned BigQuery + Logging
+    └── 04-festpass-waf-architecture/     # Optional Part 6: FestPass 6-pillar WAF Blueprint, Terraform IaC, Atomic Lock & DLQ
 ```
 
 ---
@@ -43,6 +45,7 @@ Read the full plain-English series verified live in Google Antigravity ([series/
 3. **[Part 3: Everyday Google Cloud With the Plugin: Storage, BigQuery, Cloud Run, Logging, and IAM](./series/part-03-everyday-gcp-tasks.md)**
 4. **[Part 4: Three Real Google Cloud Apps, One Prompt Each](./series/part-04-three-real-apps-one-prompt-each.md)**
 5. **[Part 5: From Prototype to Production: Reviewing Security Posture With the Well-Architected Skill](./series/part-05-waf-security-posture.md)**
+6. **[Part 6: Designing and Building a Well-Architected App From Day 1 (FestPass)](./series/part-06-waf-solution-architecture.md)** *(Optional / Architect Track)*
 
 ---
 
@@ -64,6 +67,7 @@ Each scenario runs 100% serverless with `--max-instances=3` cost caps and zero d
 | **01** | **Community Event Photo and Receipt Wall** | Cloud Run, Cloud Storage (UBLA + Public Access Prevention), Dedicated IAM Service Account | `google-cloud-recipe-auth`, `gcloud`, `cloud-run-basics`, `google-cloud-storage-bucket-architect` | [Open Case 1](./scenarios/01-event-photo-wall/README.md) |
 | **02** | **Tea-Shop Order Intake and Kitchen Queue** | 2x Cloud Run (public `order-web` + private `kitchen-worker`), Pub/Sub (OIDC Push), Firestore, Cloud Monitoring (5xx Alert) | `retrieving-developer-knowledge`, `gcloud`, `google-cloud-solution-event-driven-decoupling`, `cloud-run-basics`, `cloud-run-alert-configuration` | [Open Case 2](./scenarios/02-tea-shop-order-queue/README.md) |
 | **03** | **Customer Feedback Classifier and Live Log Detective** | Cloud Run, Gemini 4 Hydrogen (`gemini-4-hydrogen` via keyless Vertex AI `global`), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation`, `google-cloud-waf-security` (Part 5) | [Open Case 3](./scenarios/03-feedback-classifier/README.md) |
+| **04** *(Optional)* | **FestPass Event Ticketing & Digital Pass Platform** *(Part 6 WAF Track)* | 2x Cloud Run (public checkout + private worker), Firestore (ACID Seat Lock), Pub/Sub (OIDC Push + Backoff + Dead-Letter Topic), GCS (Lifecycle Tiering), Monitoring 5xx Alert, Terraform IaC (+ toggleable Cloud Armor & CDN) | `google-cloud-solution-architecture` (`v1.0.10`) + all 6 `google-cloud-waf-*` pillar skills | [Open Part 6 Kit](./scenarios/04-festpass-waf-architecture/README.md) |
 
 ---
 
@@ -116,6 +120,9 @@ PYTHONPATH=scenarios/02-tea-shop-order-queue python scenarios/02-tea-shop-order-
 
 # Case 3: Structured classification, dry-run sink, and simulated JSON error logging
 PYTHONPATH=scenarios/03-feedback-classifier python scenarios/03-feedback-classifier/test_scenario03.py
+
+# Optional Part 6 (FestPass): Concurrent last-seat atomic lock (201 + 409), idempotency, CSP nonce & DLQ drill
+python scenarios/04-festpass-waf-architecture/test_festpass.py
 ```
 
 ---

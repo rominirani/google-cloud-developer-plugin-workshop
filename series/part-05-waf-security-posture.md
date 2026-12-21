@@ -124,5 +124,6 @@ Across these five parts, we moved from zero assumptions to live-verified serverl
 - **[Part 3](./part-03-everyday-gcp-tasks.md):** Five everyday tasks (GCS, BigQuery, static Cloud Run site, Cloud Logging, IAM + Denylist cleanup).
 - **[Part 4](./part-04-three-real-apps-one-prompt-each.md):** Three real serverless apps built from one upfront prompt each (with live Gemini 4 Hydrogen verification).
 - **Part 5 (this post):** Hardening Case 3 before production with `google-cloud-waf-security` and code/project security posture checks.
+- **[Optional Part 6 (Architect Track)](./part-06-waf-solution-architecture.md):** Designing and building a brand-new workload (**FestPass**) from Day 1 using `google-cloud-solution-architecture` (`v1.0.10`) and all six `google-cloud-waf-*` pillar skills.
 
-All companion markdown posts, 8 Retina diagrams, 2 synced slide decks, and tested reference code live in the public repository: [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop).
+All companion markdown posts, 9 Retina diagrams, 2 synced slide decks, and tested reference code live in the public repository: [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop).
