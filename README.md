@@ -56,7 +56,7 @@ Read the full plain-English, prompt-driven tutorial series verified live in Goog
 
 ## Optional Bonus Hands-On Workshop Labs (`scenarios/`)
 
-Finished Parts 1 through 5 and want deeper multi-service builds for an extended half-day workshop? Try these three optional serverless labs (companion 16-slide bonus workshop deck: [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit)). Every scenario runs strictly on serverless Google Cloud services with `--max-instances=3` cost caps and zero downloaded JSON private key files. Each folder includes a full step-by-step participant guide (`README.md`), an architecture diagram (`diagram.svg`), and tested fallback code with local automated tests.
+Finished Parts 1 through 5 and want deeper multi-service builds for an extended half-day workshop? Try these three optional serverless labs using the streamlined **8-slide prompt-first bonus workshop deck** ([Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) / [workshop-prompts-deck.pdf](./scenarios/workshop-prompts-deck.pdf)). Every scenario runs strictly on serverless Google Cloud services with `--max-instances=3` cost caps and zero downloaded JSON private key files. Each folder includes a full step-by-step participant guide (`README.md`), an architecture diagram (`diagram.svg`), and tested fallback code with local automated tests.
 
 | # | Scenario | Time & Level | Google Cloud Services | Plugin Skills Used | Step-by-Step Guide & Code |
 | :--- | :--- | :--- | :--- | :--- | :--- |

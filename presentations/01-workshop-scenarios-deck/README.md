@@ -5,4 +5,4 @@
 - **Slide-by-Slide Blueprint:** [`SLIDE_BLUEPRINT.md`](./SLIDE_BLUEPRINT.md)
 - **Companion Blog Post:** [Part 3: Intermediate Skills in Action](../../series/part-03-intermediate-skills-in-action.md)
 - **Target Duration:** ~25 minutes (purely prompt-driven, starting from an empty folder)
-- **Bonus Multi-Service Workshop Deck:** For longer 70-minute live workshops covering the optional bonus apps under [`scenarios/`](../../scenarios/), the original 16-slide 3-scenario deck remains available at [Hands-On Workshop: 3 Google Cloud Scenarios](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit).
+- **Bonus Multi-Service Workshop Deck:** For extended live workshops covering the optional bonus apps under [`scenarios/`](../../scenarios/), use the streamlined 8-slide prompt-first deck at [Hands-On Workshop: 3 Google Cloud Scenarios](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) (offline PDF: [`scenarios/workshop-prompts-deck.pdf`](../../scenarios/workshop-prompts-deck.pdf)).
