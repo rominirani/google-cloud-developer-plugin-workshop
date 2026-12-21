@@ -99,6 +99,8 @@ export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
 ```
 Add the Developer Knowledge MCP entry in `~/.codex/config.toml` (see the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli) for the exact snippet).
 
+> **No `gcloud` installed yet on Claude Code or Codex CLI?** Skip the `gcloud services enable` line above so you do not hit `command not found: gcloud`. Enable the **Developer Knowledge API** directly in the browser ([console.cloud.google.com/apis/library/developerknowledge.googleapis.com](https://console.cloud.google.com/apis/library/developerknowledge.googleapis.com)), create your API key under **APIs & Services > Credentials**, export `DEVELOPERKNOWLEDGE_API_KEY`, and launch Claude Code or Codex CLI. Once inside, prompt *"Help me get started on Google Cloud"* and let the plugin install `gcloud` for you (with consent) and guide browser sign-in. *(Alternatively, launch Claude/Codex right after installing the plugin so the bundled onboarding skill installs `gcloud` first, then export `DEVELOPERKNOWLEDGE_API_KEY` and restart.)*
+
 ---
 
 ## Running the Local Reference Tests (Zero Cloud Credentials Needed)

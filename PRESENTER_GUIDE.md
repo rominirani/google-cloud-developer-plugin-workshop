@@ -24,7 +24,7 @@ For **large live workshops (25+ people on shared venue Wi-Fi)**, sending this sh
    gcloud auth application-default login
    gcloud config set project YOUR_PROJECT_ID
    ```
-   *(If an attendee skips this step, no problem: the plugin can install `gcloud` for them with consent during Act 1, and only the browser OAuth click needs the human.)*
+   *(If an attendee skips this step, no problem: the plugin can install `gcloud` for them with consent during Act 1, and only the browser OAuth click needs the human. **Claude Code / Codex CLI attendees without `gcloud`:** have them enable the Developer Knowledge API directly in Cloud Console at `console.cloud.google.com/apis/library/developerknowledge.googleapis.com` when creating `DEVELOPERKNOWLEDGE_API_KEY`, rather than running `gcloud services enable` in their shell before launching their harness.)*
 4. **This repo bookmarked** (`github.com/rominirani/google-cloud-developer-plugin-workshop`) for copy-paste prompts and fallback code.
 
 ### Presenter Pre-Flight Checklist (15 Minutes Before Doors Open)

@@ -107,6 +107,8 @@ export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
 
 Then register the `developer-knowledge` MCP block in `~/.codex/config.toml` following the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli).
 
+> **No `gcloud` installed yet on Claude Code or Codex CLI?** You do not need `gcloud` to enable the Developer Knowledge API. Skip the `gcloud services enable` line above, enable the API directly in your browser at [console.cloud.google.com/apis/library/developerknowledge.googleapis.com](https://console.cloud.google.com/apis/library/developerknowledge.googleapis.com) (where you create your API key under **APIs & Services > Credentials** anyway), export `DEVELOPERKNOWLEDGE_API_KEY`, and launch Claude Code or Codex CLI. Once inside, prompt *"Help me get started on Google Cloud"* so the plugin installs `gcloud` for you (with consent) and guides browser sign-in. *(Alternatively, start Claude/Codex right after installing the plugin so the bundled onboarding skill installs `gcloud` first, then export `DEVELOPERKNOWLEDGE_API_KEY` and restart so MCP connects.)*
+
 ### First-Time User Check: Do You Need `gcloud` CLI Installed First?
 
 This is one of the most common questions from developers bringing only Antigravity or Claude Code to the table:
