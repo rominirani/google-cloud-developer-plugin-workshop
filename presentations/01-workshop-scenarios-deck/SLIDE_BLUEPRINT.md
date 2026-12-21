@@ -2,7 +2,7 @@
 
 **Live Deck:** [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit)
 **Offline PDF:** [`slides.pdf`](./slides.pdf)
-**Companion Blog Post:** [Part 3: Three Real Google Cloud Apps, One Prompt Each](../../series/part-03-three-real-apps-one-prompt-each.md)
+**Companion Blog Post:** [Part 4: Three Real Google Cloud Apps, One Prompt Each](../../series/part-04-three-real-apps-one-prompt-each.md)
 **Slide Count:** 8 slides (minimal prerequisites; assumes Deck 1 already installed the plugin and `gcloud`)
 
 | Slide | Title | Flow & Key Takeaway |

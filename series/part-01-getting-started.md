@@ -1,4 +1,4 @@
-# Getting Started with the Google Cloud Developer Plugin (Part 1 of 3)
+# Getting Started with the Google Cloud Developer Plugin (Part 1 of 5)
 
 *A plain-English guide to teaching any AI coding agent to work safely on Google Cloud, updated for `google-cloud-developer` v1.1.26.*
 
@@ -8,11 +8,13 @@ First, the model guesses outdated flags from old blog posts, inventing switches 
 
 Earlier this year, my [Google Cloud Skills Tutorial](https://medium.com/google-cloud/google-cloud-skills-tutorial-the-complete-guide-to-ai-powered-cloud-operations-7838fcc9541a) showed how portable Markdown instruction files from [`github.com/google/skills`](https://github.com/google/skills) could guide AI agents through Google Cloud tasks. Since then, Google Cloud has packaged those core skills, always-on routing rules, and live official documentation access into a single open, vendor-neutral package: the **Google Cloud Developer Plugin** (`google-cloud-developer`, currently at **`v1.1.26`**).
 
-This three-part series starts from square one and walks you through everything with real outputs verified live inside Google Antigravity:
+This five-part series starts from square one and walks you through everything with real outputs verified live inside Google Antigravity:
 
 - **Part 1 (this post):** Plain-English mental models (Agent Harness vs. Agent Plugin), 60-second setup, first-time `gcloud` and login clarity, and your first four safe prompts.
 - **[Part 2](./part-02-under-the-hood.md):** Inside the plugin: how the `gcloud` safety engine, our live `30.67x` token reduction benchmark, keyless auth, and on-demand discovery across 241 catalog skills work.
-- **[Part 3](./part-03-three-real-apps-one-prompt-each.md):** Three real Google Cloud apps, one upfront prompt each (Event Photo Wall, Tea-Shop Order & Kitchen Queue, and Feedback Classifier & Live Log Detective), tested live end to end.
+- **[Part 3](./part-03-everyday-gcp-tasks.md):** Everyday Google Cloud with the plugin: bite-sized prompts across Cloud Storage, BigQuery, a static Cloud Run site, Cloud Logging, and IAM cleanup (`Prompt -> What to Expect -> What to Check`).
+- **[Part 4](./part-04-three-real-apps-one-prompt-each.md):** Three real serverless Google Cloud apps, one upfront prompt each (Event Photo Wall, Tea-Shop Order & Kitchen Queue, and Feedback Classifier with Gemini 4 Hydrogen & Live Log Detective).
+- **[Part 5](./part-05-waf-security-posture.md):** From prototype to production: running a Well-Architected Framework Security review (`google-cloud-waf-security`) and live code/IAM posture check on what you built.
 
 All companion slides, diagrams, and runnable apps live in the public repository: [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop).
 

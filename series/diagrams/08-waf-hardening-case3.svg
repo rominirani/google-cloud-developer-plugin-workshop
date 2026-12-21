@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450">
+  <defs>
+    <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#137333"/>
+    </marker>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    </style>
+  </defs>
+  <rect width="1200" height="450" fill="#f8fafc"/>
+
+  <!-- Header Banner -->
+  <rect x="30" y="24" width="1140" height="68" rx="14" fill="#0f172a"/>
+  <text x="58" y="54" fill="#ffffff" font-size="22" font-weight="700">Part 5: Hardening Case 3 From Prototype to Production ($0 Review)</text>
+  <text x="58" y="77" fill="#94a3b8" font-size="13.5">Build fast with safe defaults first (Part 4), then apply Well-Architected Security &amp; Live IAM Posture checks before launch</text>
+
+  <!-- Box 1: Prototype (Part 4) -->
+  <rect x="30" y="118" width="320" height="226" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="2.2"/>
+  <rect x="30" y="118" width="320" height="42" rx="12" fill="#fffbeb"/>
+  <text x="50" y="145" fill="#b45309" font-size="15" font-weight="700">1. Working Prototype (Part 4)</text>
+  <text x="50" y="184" fill="#0f172a" font-size="13.5" font-weight="700">Case 3: Feedback Classifier</text>
+  <text x="50" y="210" fill="#334155" font-size="12.5">• Public Cloud Run (--allow-unauth)</text>
+  <text x="50" y="234" fill="#334155" font-size="12.5">• Accepts customer_email + free text</text>
+  <text x="50" y="258" fill="#334155" font-size="12.5">• Calls Gemini 4 Hydrogen (global)</text>
+  <text x="50" y="282" fill="#334155" font-size="12.5">• Inserts to BigQuery feedback_events</text>
+  <text x="50" y="320" fill="#b45309" font-size="12" font-weight="700">Great for testing; needs prod hardening</text>
+
+  <line x1="350" y1="231" x2="394" y2="231" stroke="#1a73e8" stroke-width="2.5" marker-end="url(#arrB)"/>
+
+  <!-- Box 2: Two Plugin Security Reviews -->
+  <rect x="402" y="118" width="368" height="226" rx="14" fill="#eff6ff" stroke="#1a73e8" stroke-width="2.2"/>
+  <rect x="402" y="118" width="368" height="42" rx="12" fill="#1a73e8"/>
+  <text x="422" y="145" fill="#ffffff" font-size="15" font-weight="700">2. Plugin Security Reviews ($0)</text>
+
+  <rect x="420" y="174" width="332" height="72" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="434" y="196" fill="#1a73e8" font-size="13" font-weight="700">A) google-cloud-waf-security (v1.0.3)</text>
+  <text x="434" y="216" fill="#334155" font-size="12">Asks targeted questions on exposure, PII,</text>
+  <text x="434" y="233" fill="#334155" font-size="12">Gemini SAIF prompt safety, and audit logs.</text>
+
+  <rect x="420" y="258" width="332" height="72" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="434" y="280" fill="#1a73e8" font-size="13" font-weight="700">B) Code &amp; Project Posture Audit</text>
+  <text x="434" y="300" fill="#334155" font-size="12">iam-helper-for-code-aware-access scans</text>
+  <text x="434" y="317" fill="#334155" font-size="12">main.py + read-only gcloud checks (0 keys).</text>
+
+  <line x1="770" y1="231" x2="814" y2="231" stroke="#137333" stroke-width="2.5" marker-end="url(#arrG)"/>
+
+  <!-- Box 3: Production-Ready Hardening -->
+  <rect x="822" y="118" width="348" height="226" rx="14" fill="#ecfdf5" stroke="#137333" stroke-width="2.2"/>
+  <rect x="822" y="118" width="348" height="42" rx="12" fill="#137333"/>
+  <text x="842" y="145" fill="#ffffff" font-size="15" font-weight="700">3. Production Controls Checklist</text>
+  <text x="842" y="186" fill="#0f172a" font-size="12.5" font-weight="700">[P0] Cloud Armor / IAP rate &amp; auth gate</text>
+  <text x="842" y="212" fill="#0f172a" font-size="12.5" font-weight="700">[P0] Cloud DLP redact PII before BigQuery</text>
+  <text x="842" y="238" fill="#0f172a" font-size="12.5" font-weight="700">[P1] SAIF / Model Armor prompt defense</text>
+  <text x="842" y="264" fill="#0f172a" font-size="12.5" font-weight="700">[P1] Dataset-scoped bigquery.dataEditor</text>
+  <text x="842" y="290" fill="#0f172a" font-size="12.5" font-weight="700">[P2] BigQuery Data Access audit logs</text>
+  <text x="842" y="324" fill="#137333" font-size="12" font-weight="700">Same pattern works for all 6 WAF pillars</text>
+
+  <!-- Footer Strip -->
+  <rect x="30" y="366" width="1140" height="58" rx="12" fill="#0f172a"/>
+  <text x="58" y="391" fill="#34d399" font-size="13" font-weight="700">WORKS IN ANY PERSONAL SANDBOX OR COMPANY PROJECT (ZERO EXTRA PAID SERVICES NEEDED)</text>
+  <text x="58" y="411" fill="#cbd5e1" font-size="12.5">WAF interrogation catches real design gaps after your app works, while code-aware IAM and read-only gcloud verify least privilege.</text>
+</svg>

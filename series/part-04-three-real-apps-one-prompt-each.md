@@ -1,14 +1,14 @@
-# Three Real Google Cloud Apps, One Prompt Each (Part 3 of 3)
+# Three Real Google Cloud Apps, One Prompt Each (Part 4 of 5)
 
 *How far can a single plain-English prompt take you once the Google Cloud Developer Plugin (`v1.1.26`) is installed? We test three real serverless apps live from empty folders.*
 
-In [Part 1](./part-01-getting-started.md), we installed the open **Google Cloud Developer Plugin** (`google-cloud-developer` `v1.1.26`). In [Part 2](./part-02-under-the-hood.md), we looked under the hood at its `gcloud` safety loop, keyless authentication rules, live Developer Knowledge MCP server, and on-demand discovery across 241 catalog skills.
+In [Part 1](./part-01-getting-started.md), we installed the open **Google Cloud Developer Plugin** (`google-cloud-developer` `v1.1.26`). In [Part 2](./part-02-under-the-hood.md), we looked under the hood at its `gcloud` safety loop, keyless authentication rules, live Developer Knowledge MCP server, and on-demand discovery across 241 catalog skills. In [Part 3](./part-03-everyday-gcp-tasks.md), we practiced five bite-sized everyday tasks across Cloud Storage, BigQuery, a static Cloud Run site, Cloud Logging, and IAM cleanup.
 
 Now comes the practical question every developer asks: **do I still need to micromanage the agent with six tiny prompts that spell out every API, IAM role, and `gcloud` flag?**
 
 The short answer is **no**. If you tell the agent clearly *what* you want to build and add one short sentence of practical guardrails (your project ID, region, 100% serverless scaling, and zero static keys), the plugin does the heavy lifting: it maps your plain-English requirements to the right Google Cloud services, fetches the matching skills on demand, generates and deploys the app, and pauses to ask your permission before sensitive mutations or deletions.
 
-In this final post, we walk through **three real scenarios** using that exact one-prompt-upfront approach, verified live in a real Google Cloud project using Google Antigravity.
+In this post, we walk through **three real scenarios** using that exact one-prompt-upfront approach, verified live in a real Google Cloud project using Google Antigravity.
 
 ---
 
@@ -30,7 +30,7 @@ All three scenarios assume you already have `google-cloud-developer` and `gcloud
 
 Suppose you are running a weekend developer meetup. Volunteers need a simple web page where they can upload event photos and expense receipts with short captions from any phone or laptop, saved durably in the cloud without ever creating or leaking a static JSON key file.
 
-![Case 1 Architecture: Event Photo and Receipt Wall](./diagrams/04-case1-event-photo-wall.png)
+![Case 1 Architecture: Event Photo and Receipt Wall](./diagrams/05-case1-event-photo-wall.png)
 
 Create an empty folder (`mkdir event-photo-wall && cd event-photo-wall`) and paste one plain-English prompt.
 
@@ -97,7 +97,7 @@ Watch the `gcloud` **Prohibited Operations Denylist** stop cold, print the exact
 
 Picture a busy tea shop at 4:00 PM. If the cashier waits for the kitchen to boil every cup of Masala Chai before taking the next order, the line backs up out the door. Instead, we want a **public storefront** that accepts orders fast and drops a ticket on an asynchronous queue, plus a **private background kitchen worker** that picks up each ticket and marks the order `READY` in a serverless database, backed by a 5xx error alert policy.
 
-![Case 2 Architecture: Tea-Shop Order Intake and Kitchen Queue](./diagrams/05-case2-tea-shop-queue.png)
+![Case 2 Architecture: Tea-Shop Order Intake and Kitchen Queue](./diagrams/06-case2-tea-shop-queue.png)
 
 Create an empty folder (`mkdir tea-shop-queue && cd tea-shop-queue`) and paste one plain-English prompt.
 
@@ -158,7 +158,7 @@ Clean up all Google Cloud resources created for the Tea-Shop Queue in project YO
 
 Online shops receive hundreds of messy free-text reviews every day. We want a web app that uses Gemini to turn each paragraph into clean structured JSON (`sentiment`, `category`, `urgency`, `summary`), stores the rows in a cost-optimized analytics warehouse table, and includes a controlled **Simulate Error** endpoint so we can practice real-world production debugging with Cloud Logging.
 
-![Case 3 Architecture: Feedback Classifier and Live Log Detective](./diagrams/06-case3-feedback-log-detective.png)
+![Case 3 Architecture: Feedback Classifier and Live Log Detective](./diagrams/07-case3-feedback-log-detective.png)
 
 Create an empty folder (`mkdir feedback-classifier && cd feedback-classifier`) and paste one plain-English prompt.
 
@@ -238,11 +238,15 @@ Testing everything live in a real project always surfaces sharp edges you will n
 
 ---
 
+## What to Read Next
+
+Before putting a prototype like Case 3 (with customer emails, a public endpoint, Gemini 4 Hydrogen, and BigQuery) in front of real production traffic, how do you review its security posture? In **[Part 5: From Prototype to Production: Reviewing Security Posture With the Well-Architected Skill](./part-05-waf-security-posture.md)**, we run `google-cloud-waf-security` and a live code/IAM posture check directly against Case 3 at \$0 cloud spend.
+
 ## Companion Presentations and Reference Code
 
-Everything in this three-part series is open and ready to run in Google Antigravity, Claude Code, Codex CLI, or any harness supporting `agent-plugins.org`:
+Everything in this five-part series is open and ready to run in Google Antigravity, Claude Code, Codex CLI, or any harness supporting `agent-plugins.org`:
 
-- **Public GitHub Repo (All 3 Posts, Diagrams, 2 Slide Decks & Tested Reference Apps):** [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop)
+- **Public GitHub Repo (All 5 Posts, Diagrams, 2 Slide Decks & Tested Reference Apps):** [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop)
 - **Deck 1 (Starter Guide & Internals, Parts 1 & 2):** [slides.pdf](../presentations/00-starter-presentation/slides.pdf)
-- **Deck 2 (3 Real Apps, 1 Prompt Each, Part 3):** [slides.pdf](../presentations/01-workshop-scenarios-deck/slides.pdf)
+- **Deck 2 (3 Real Apps, 1 Prompt Each, Part 4):** [slides.pdf](../presentations/01-workshop-scenarios-deck/slides.pdf)
 - **Reference Apps & Automated Local Tests:** [`scenarios/01-event-photo-wall`](../scenarios/01-event-photo-wall/README.md), [`scenarios/02-tea-shop-order-queue`](../scenarios/02-tea-shop-order-queue/README.md), and [`scenarios/03-feedback-classifier`](../scenarios/03-feedback-classifier/README.md)

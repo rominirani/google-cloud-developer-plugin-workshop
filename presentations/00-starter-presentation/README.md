@@ -10,4 +10,4 @@ A 15-slide (+ 1 skipped appendix slide, 16 total), zero-assumption starter prese
 
 ## Next Step in the Series
 
-Once attendees install the plugin during Deck 1 (Parts 1 and 2), hand off directly to **[Deck 2: Three Real Google Cloud Apps, One Prompt Each](../01-workshop-scenarios-deck/README.md)** (Part 3), backed by the tested reference apps in **[scenarios/](../../scenarios/01-event-photo-wall/README.md)**.
+Once attendees install the plugin during Deck 1 (Parts 1 and 2), hand off directly to **[Deck 2: Three Real Google Cloud Apps, One Prompt Each](../01-workshop-scenarios-deck/README.md)** (Part 4), backed by the tested reference apps in **[scenarios/](../../scenarios/01-event-photo-wall/README.md)**.

@@ -1,8 +1,8 @@
-# Google Cloud Developer Plugin: 3-Part Series & Hands-On Workshop
+# Google Cloud Developer Plugin: 5-Part Series & Hands-On Workshop
 
 A clean, zero-assumption learning kit for the open **Google Cloud Developer Plugin** ([`google-cloud-developer` v1.1.26](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer)).
 
-It starts from square one (explaining Agent Harnesses, Agent Plugins, Skills, Rules, and MCP in plain English), opens the hood on the plugin's `gcloud` safety loop and on-demand 241-skill catalog, and then tests **three real 100% serverless Google Cloud apps using just one plain-English upfront prompt each**.
+It moves step by step from zero-assumption mental models and plugin internals (Parts 1 and 2), to five quick everyday GCP tasks (Part 3), to three full 100% serverless Google Cloud apps built from one plain-English upfront prompt each (Part 4), and finally to hardening a prototype for production using the Well-Architected Security skill and code-aware IAM checks (Part 5).
 
 > **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as our live example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting open plugins.
 
@@ -14,28 +14,32 @@ It starts from square one (explaining Agent Harnesses, Agent Plugins, Skills, Ru
 .
 ├── presentations/
 │   ├── 00-starter-presentation/          # Deck 1: 15-slide (+ 1 appendix) starter & internals deck (Parts 1 & 2)
-│   └── 01-workshop-scenarios-deck/       # Deck 2: 8-slide deck for the 3 real one-prompt cases (Part 3)
+│   └── 01-workshop-scenarios-deck/       # Deck 2: 8-slide deck for the 3 real one-prompt cases (Part 4)
 ├── series/
-│   ├── README.md                         # 3-Part Blog Series index (updated for v1.1.26)
+│   ├── README.md                         # 5-Part Blog Series index (updated for v1.1.26)
 │   ├── part-01-getting-started.md        # Part 1: Mental models, 60-sec setup, first-time gcloud/auth & 4 starter prompts
 │   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
-│   ├── part-03-three-real-apps-one-prompt-each.md  # Part 3: 3 real live-verified apps, 1 upfront prompt each
-│   └── diagrams/                         # 6 editable SVGs + 2x Retina PNGs
+│   ├── part-03-everyday-gcp-tasks.md     # Part 3: 5 quick Day-1 tasks (GCS, BigQuery, static Cloud Run, Logging, IAM)
+│   ├── part-04-three-real-apps-one-prompt-each.md  # Part 4: 3 real live-verified apps, 1 upfront prompt each
+│   ├── part-05-waf-security-posture.md   # Part 5: Hardening Case 3 with WAF Security & Code/IAM posture checks ($0)
+│   └── diagrams/                         # 8 editable SVGs + 2x Retina PNGs
 └── scenarios/                            # Tested reference apps, step-by-step guides & local automated tests
     ├── 01-event-photo-wall/              # Case 1: Cloud Run + Private UBLA Bucket + Keyless IAM
     ├── 02-tea-shop-order-queue/          # Case 2: 2x Cloud Run (403 Wall) + Pub/Sub OIDC + Firestore + 5xx Alert
-    └── 03-feedback-classifier/           # Case 3: Cloud Run + Gemini (google-genai) + Partitioned BigQuery + Cloud Logging
+    └── 03-feedback-classifier/           # Case 3: Cloud Run + Gemini 4 Hydrogen (global) + Partitioned BigQuery + Logging
 ```
 
 ---
 
-## 3-Part Blog Series (`v1.1.26`)
+## 5-Part Blog Series (`v1.1.26`)
 
 Read the full plain-English series verified live in Google Antigravity ([series/README.md](./series/README.md)):
 
 1. **[Part 1: Getting Started with the Google Cloud Developer Plugin](./series/part-01-getting-started.md)**
 2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
-3. **[Part 3: Three Real Google Cloud Apps, One Prompt Each](./series/part-03-three-real-apps-one-prompt-each.md)**
+3. **[Part 3: Everyday Google Cloud With the Plugin: Storage, BigQuery, Cloud Run, Logging, and IAM](./series/part-03-everyday-gcp-tasks.md)**
+4. **[Part 4: Three Real Google Cloud Apps, One Prompt Each](./series/part-04-three-real-apps-one-prompt-each.md)**
+5. **[Part 5: From Prototype to Production: Reviewing Security Posture With the Well-Architected Skill](./series/part-05-waf-security-posture.md)**
 
 ---
 
@@ -44,7 +48,7 @@ Read the full plain-English series verified live in Google Antigravity ([series/
 | Order | Deck | Length | Live Google Slides | Offline PDF & Speaker Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | **Deck 1** | **Getting Started with the Google Cloud Developer Plugin** *(Parts 1 & 2)* | 15 slides + 1 appendix (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
-| **Deck 2** | **3 Real Google Cloud Apps, 1 Prompt Each** *(Part 3)* | 8 slides (~30 to 45 min hands-on) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
+| **Deck 2** | **3 Real Google Cloud Apps, 1 Prompt Each** *(Part 4)* | 8 slides (~30 to 45 min hands-on) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
 
 ---
 
@@ -56,7 +60,7 @@ Each scenario runs 100% serverless with `--max-instances=3` cost caps and zero d
 | :--- | :--- | :--- | :--- | :--- |
 | **01** | **Community Event Photo and Receipt Wall** | Cloud Run, Cloud Storage (UBLA + Public Access Prevention), Dedicated IAM Service Account | `google-cloud-recipe-auth`, `gcloud`, `cloud-run-basics`, `google-cloud-storage-bucket-architect` | [Open Case 1](./scenarios/01-event-photo-wall/README.md) |
 | **02** | **Tea-Shop Order Intake and Kitchen Queue** | 2x Cloud Run (public `order-web` + private `kitchen-worker`), Pub/Sub (OIDC Push), Firestore, Cloud Monitoring (5xx Alert) | `retrieving-developer-knowledge`, `gcloud`, `google-cloud-solution-event-driven-decoupling`, `cloud-run-basics`, `cloud-run-alert-configuration` | [Open Case 2](./scenarios/02-tea-shop-order-queue/README.md) |
-| **03** | **Customer Feedback Classifier and Live Log Detective** | Cloud Run, Gemini 4 Hydrogen (`gemini-4-hydrogen` via keyless Vertex AI `global`), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation` | [Open Case 3](./scenarios/03-feedback-classifier/README.md) |
+| **03** | **Customer Feedback Classifier and Live Log Detective** | Cloud Run, Gemini 4 Hydrogen (`gemini-4-hydrogen` via keyless Vertex AI `global`), BigQuery (Partitioned & Clustered), Cloud Logging | `retrieving-developer-knowledge`, `gcloud`, `gemini-api`, `bigquery-basics`, `bigquery-optimization`, `cloud-logging-query-generation`, `google-cloud-waf-security` (Part 5) | [Open Case 3](./scenarios/03-feedback-classifier/README.md) |
 
 ---
 

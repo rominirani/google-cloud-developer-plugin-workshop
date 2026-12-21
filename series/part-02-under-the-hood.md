@@ -1,4 +1,4 @@
-# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 3)
+# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 5)
 
 *Opening the hood on `google-cloud-developer` v1.1.26 with live Antigravity benchmarks, exact CLI guardrails, and on-demand catalog discovery.*
 
@@ -167,4 +167,4 @@ Two subtle details in the latest upstream release are worth knowing before rolli
 
 ## What to Read Next
 
-Now that you know how the plugin works under the hood, let us put it to a real test. In **[Part 3: Three Real Google Cloud Apps, One Prompt Each](./part-03-three-real-apps-one-prompt-each.md)**, we stop micromanaging `gcloud` flags and API lists, hand the agent one plain-English prompt for each of three real serverless apps, and watch the plugin pick the right Google Cloud services, fetch the right skills, deploy live, and clean up safely.
+Now that you know how the plugin works under the hood, let us build quick Day-1 muscle memory across individual Google Cloud services before tackling full multi-service apps. In **[Part 3: Everyday Google Cloud With the Plugin](./part-03-everyday-gcp-tasks.md)**, we run five bite-sized prompts across Cloud Storage, BigQuery, a static Cloud Run site, Cloud Logging, and IAM cleanup, seeing exactly what to expect and what to verify at every step.
