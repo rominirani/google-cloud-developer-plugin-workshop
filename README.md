@@ -6,12 +6,15 @@ It moves step by step from zero-assumption mental models and plugin internals (P
 
 > **Works in any Agent Harness:** Everything in this repository follows the open [agent-plugins.org](https://agent-plugins.org/) specification. Google Antigravity is used as our live example, and every prompt and install step works in **Claude Code**, **Codex CLI**, and any other harness supporting open plugins.
 
+> **Conducting this as a live workshop?** Start with the **[3-Hour Presenter Guide (`PRESENTER_GUIDE.md`)](./PRESENTER_GUIDE.md)** for a complete timed run-of-show, wait-time talking points, shorter 60/90-min cutdowns, and a live recovery cheatsheet.
+
 ---
 
 ## Repository Structure
 
 ```text
 .
+├── PRESENTER_GUIDE.md                    # Complete 3-hour workshop run-of-show, timing & recovery cheatsheet
 ├── presentations/
 │   ├── 00-starter-presentation/          # Deck 1: 15-slide (+ 1 appendix) starter & internals deck (Parts 1 & 2)
 │   └── 01-workshop-scenarios-deck/       # Deck 2: 8-slide deck for the 3 real one-prompt cases (Part 4)
