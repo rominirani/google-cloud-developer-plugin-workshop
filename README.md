@@ -16,12 +16,15 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 │   ├── 00-starter-presentation/          # Part 0: 15-slide (+ 1 appendix) concept & setup deck (Google Slides + PDF + blueprint)
 │   └── 01-workshop-scenarios-deck/       # Part 1: 16-slide hands-on participant deck (Google Slides + PDF + blueprint)
 ├── series/
-│   ├── README.md                         # 4-Part Blog Series index (updated for v1.1.26)
+│   ├── README.md                         # Blog Series index (updated for v1.1.26)
 │   ├── part-01-getting-started.md        # Part 1: Mental models, setup & 4 first prompts
 │   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
 │   ├── part-03-hands-on-scenarios.md     # Part 3: 3 progressive serverless project scenarios
 │   ├── part-04-day2-skill-workouts.md    # Part 4: Zero-infra Day-2 audits (Code-Aware IAM, WAF, FinOps, DBs)
-│   └── diagrams/                         # 7 editable SVGs + 2x Retina PNGs
+│   ├── part-05-from-prompts-to-finops-plugin.md # Part 5 (Bonus): Prompt -> Skill -> Companion Cost Plugin
+│   └── diagrams/                         # 9 editable SVGs + 2x Retina PNGs
+├── plugins/
+│   └── gcp-cost-guardian/                # Open agent-plugins.org v1.0.0 companion FinOps plugin
 └── scenarios/
     ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
     ├── 02-tea-shop-order-queue/          # Intermediate (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
@@ -38,6 +41,7 @@ Read the full plain-English tutorial series verified live in Google Antigravity 
 2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
 3. **[Part 3: Hands-On Scenarios: Putting Specific Google Cloud Skills to Work](./series/part-03-hands-on-scenarios.md)**
 4. **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, WAF Reviews, Logging FinOps, and Database Selection](./series/part-04-day2-skill-workouts.md)**
+5. **[Part 5 (Bonus): From One Good Prompt to Your Own Google Cloud Cost Plugin](./series/part-05-from-prompts-to-finops-plugin.md)** (paired with the runnable companion plugin [`plugins/gcp-cost-guardian`](./plugins/gcp-cost-guardian/README.md))
 
 ---
 
