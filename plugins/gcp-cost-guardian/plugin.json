@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gcp-cost-guardian",
+  "displayName": "GCP Cost Guardian (Companion FinOps Plugin)",
+  "version": "1.0.0",
+  "description": "Triage-first Google Cloud cost optimization and safe resource cleanup companion plugin designed to run alongside google-cloud-developer. Ranks biggest monthly savings first via Recommender, audits Logging and BigQuery waste, and enforces safe Artifact Registry and Cloud Run cleanup invariants.",
+  "author": {
+    "name": "Romin Irani",
+    "url": "https://github.com/rominirani"
+  },
+  "homepage": "https://github.com/rominirani/google-cloud-developer-plugin-workshop/tree/main/plugins/gcp-cost-guardian",
+  "repository": "https://github.com/rominirani/google-cloud-developer-plugin-workshop",
+  "license": "Apache-2.0",
+  "keywords": [
+    "google-cloud",
+    "gcp",
+    "finops",
+    "cost-optimization",
+    "recommender",
+    "artifact-registry",
+    "cloud-run",
+    "cloud-logging",
+    "cleanup"
+  ],
+  "suggestedPrompts": [
+    "Run a read-only FinOps triage on YOUR_PROJECT_ID and rank my top 5 monthly cost leaks before touching anything.",
+    "Check Google Cloud Recommender for idle static IPs, disks, VMs, and Cloud SQL instances in YOUR_PROJECT_ID.",
+    "Audit my Artifact Registry images and old Cloud Run revisions in YOUR_PROJECT_ID, keeping 2 rollback revisions per active service."
+  ]
+}

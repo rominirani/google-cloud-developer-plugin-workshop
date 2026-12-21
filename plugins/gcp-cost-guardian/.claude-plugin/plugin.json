@@ -1,0 +1,8 @@
+{
+  "name": "gcp-cost-guardian",
+  "version": "1.0.0",
+  "description": "Triage-first Google Cloud cost optimization and safe resource cleanup companion plugin designed to run alongside google-cloud-developer.",
+  "author": {
+    "name": "Romin Irani"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "gcp-cost-guardian",
+  "version": "1.0.0",
+  "description": "Triage-first Google Cloud cost optimization and safe resource cleanup companion plugin designed to run alongside google-cloud-developer.",
+  "author": {
+    "name": "Romin Irani",
+    "url": "https://github.com/rominirani"
+  },
+  "homepage": "https://github.com/rominirani/google-cloud-developer-plugin-workshop/tree/main/plugins/gcp-cost-guardian",
+  "repository": "https://github.com/rominirani/google-cloud-developer-plugin-workshop",
+  "license": "Apache-2.0",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GCP Cost Guardian",
+    "shortDescription": "Triage-first GCP FinOps & safe cleanup",
+    "longDescription": "Companion FinOps plugin designed to run alongside google-cloud-developer. Ranks biggest dollar leaks first via Recommender, bridges to official Logging and BigQuery FinOps skills, and enforces safe Artifact Registry and Cloud Run cleanup invariants.",
+    "developerName": "Romin Irani",
+    "category": "Developer Tools"
+  }
+}
