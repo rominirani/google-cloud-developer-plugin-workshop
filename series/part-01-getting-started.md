@@ -107,15 +107,22 @@ export DEVELOPERKNOWLEDGE_API_KEY=YOUR_API_KEY
 
 Then register the `developer-knowledge` MCP block in `~/.codex/config.toml` following the [upstream plugin README](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-developer#codex-cli).
 
-### Local Prerequisite Check
+### First-Time User Check: Do You Need `gcloud` CLI Installed First?
 
-Before running your first prompt, verify that your local `gcloud` CLI is signed in and points to a sandbox project (`YOUR_PROJECT_ID`):
+This is one of the most common questions from developers bringing only Antigravity or Claude Code to the table:
+
+- **For docs, architecture, and advisory skills (Antigravity):** You do **not** need `gcloud` CLI installed yet. Because Antigravity signs into the Developer Knowledge Remote MCP using your Google account, Starter Prompts 2, 3, and 4 (live docs grounding, WAF interviews, and Solution Architecture design) work immediately.
+- **For inspecting or deploying live Google Cloud resources:** Because the plugin is pure Markdown and JSON (no bundled binaries), the `gcloud` CLI must be installed on your laptop and signed in by you.
+  - **Missing `gcloud`?** If you ask *"I am brand new to Google Cloud. Check my setup and help me get started,"* the `google-cloud-recipe-onboarding` skill runs `which gcloud`. When missing, the `gcloud` Denylist forbids installing it silently: the agent shares the official [Google Cloud CLI Installation Guide](https://docs.cloud.google.com/sdk/docs/install-sdk), explains the install method for your OS, and asks your explicit permission before installing it.
+  - **Why you run `gcloud auth login` yourself:** `gcloud auth login` and `gcloud auth application-default login` open an interactive browser OAuth consent screen where you sign in and click **Allow** (an AI agent cannot click browser consent for you). Run these three commands once in your own terminal before running live resource prompts:
 
 ```bash
 gcloud auth login
 gcloud auth application-default login
 gcloud config set project YOUR_PROJECT_ID
 ```
+
+*(In hosted remote Antigravity container environments with no local browser, `remote-env-auth.md` handles short-lived OAuth tokens automatically once you click **Connect** on Google Cloud in the host UI.)*
 
 On my test machine during this walkthrough, `gcloud --version` reported `Google Cloud SDK 596.0.1` with an active account and billing enabled (`billingEnabled: true`).
 

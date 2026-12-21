@@ -92,9 +92,9 @@
 - **Headline:** Three Steps to Get Started in Antigravity
 - **On-Screen Text (3 Numbered Step Cards):**
   1. **Add the Plugin:** Open Customizations > Marketplace, search Google Cloud Developer, click Add (`agy plugin install google-cloud-developer`)
-  2. **Sign In Keylessly:** Authenticate your CLI and local SDK credentials with zero static JSON keys (`gcloud auth login`, `gcloud auth application-default login`)
-  3. **Ask in Plain English:** No special slash commands or flags to memorize. Skills trigger automatically (`"List my Cloud Run URLs in YOUR_PROJECT_ID"`)
-- **Speaker Notes:** Using Antigravity as our hands-on example, getting started takes three simple steps. Step 1: add Google Cloud Developer from the Marketplace or run `agy plugin install google-cloud-developer`. Step 2: run `gcloud auth login` and `gcloud auth application-default login` so your environment uses keyless credentials. Step 3: just open a chat and ask in normal plain English. You never have to remember internal skill names. Let's switch over and watch all of this happen live.
+  2. **gcloud & Sign In:** Ask agent to install gcloud (with consent), then run login yourself in terminal (`gcloud auth login`, `gcloud auth application-default login`)
+  3. **Ask in Plain English:** Docs, WAF & Arch prompts work even before gcloud; live cloud calls use Step 2 (`"List my Cloud Run URLs in YOUR_PROJECT_ID"`)
+- **Speaker Notes:** Using Antigravity as our example, getting started takes three simple steps, with one important detail for true first-time users. Step 1: add Google Cloud Developer from the Marketplace or run `agy plugin install google-cloud-developer`. At this point in Antigravity, live documentation, WAF interviews, and Solution Architecture prompts already work because Developer Knowledge MCP uses your Google sign-in. Step 2: once you want the agent to inspect or deploy live Google Cloud resources, you need the `gcloud` CLI installed and signed in. If you do not have `gcloud` installed yet, just ask the agent *"Help me get started on Google Cloud"*. The onboarding skill checks for `gcloud`, asks your explicit permission before installing it (never silently), and then instructs you to run `gcloud auth login` and `gcloud auth application-default login` yourself in your own terminal so you can complete browser OAuth sign-in safely. Step 3: ask in plain English without memorizing any skill names. Let's watch this live.
 
 ### Slide 12 | Live Demo Transition (Dark) | 8.0 min (Live Demo)
 - **Headline:** Watching the Plugin in Action
