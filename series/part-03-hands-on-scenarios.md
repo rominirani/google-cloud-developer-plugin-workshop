@@ -1,4 +1,4 @@
-# Hands-On Scenarios: Putting Specific Google Cloud Skills to Work (Part 3 of 4)
+# Hands-On Scenarios: Putting Specific Google Cloud Skills to Work (Part 3 of 5)
 
 *Three progressive, 100% serverless Google Cloud projects you build, inspect in the Console, and clean up safely by prompting the Google Cloud Developer Plugin (`v1.1.26`).*
 
@@ -37,6 +37,17 @@ Live catalog skill versions verified (Dec 20, 2026):
   bigquery-optimization:                        version "1.1.3"
   cloud-logging-query-generation:               version "1.0.3"
 ```
+
+### Choosing the Right Cloud Run Shape (`cloud-run-basics` `v1.2.1`)
+
+All three scenarios below deploy HTTP web apps as **Cloud Run Services**, which scale from zero and handle incoming HTTPS requests. When you ask the plugin to fetch `cloud-run-basics` (`v1.2.1`), notice that Cloud Run now covers four distinct workload shapes so the skill routes you to the right one instead of forcing everything into an HTTP endpoint:
+
+| Cloud Run Shape | When to Pick It | Everyday Example |
+| :--- | :--- | :--- |
+| **Services** | Request/response HTTP APIs and webhooks (Scenarios 1 to 3) | Event photo upload site, tea-shop checkout API |
+| **Jobs** | Run-to-completion batch or scheduled scripts | Nightly RSS feed collector or database cleanup task |
+| **Worker Pools** | Continuous pull-based consumers without an HTTP endpoint | Pull-based Pub/Sub queue consumer scaled on queue depth (see `documents/docs.cloud.google.com/run/docs/tutorials/autoscale-workerpools-pubsub`) |
+| **Instances** | Standalone long-lived containers in supported regions | Custom stateful daemon or interactive sandbox container |
 
 ---
 
@@ -152,6 +163,32 @@ SCENARIO 2 TESTS PASSED: Order intake, schema validation, 403 OIDC gate, and Pub
 
 ![Scenario 3 Architecture: Customer Feedback Classifier and Live Log Detective](./diagrams/06-scenario-03-feedback-classifier.png)
 
+### Optional 5-Minute Warm-Up: Standalone `bigquery-basics` (`v1.0.4`)
+
+If this is your first time pairing an AI agent with BigQuery, run this quick three-prompt warm-up before building the full Gemini service (the same progressive pattern from Part 2 of our earlier *Google Cloud Skills Tutorial*, now powered by on-demand catalog fetching instead of manual `npx skills add` installs):
+
+1. **Create a dataset:** `"Create a BigQuery dataset named skills_tutorial in us-central1 in project YOUR_PROJECT_ID."`
+2. **Create a table and insert sample rows:** `"Create a table named web_analytics inside skills_tutorial with columns ts (TIMESTAMP), visitor_id (STRING), page (STRING), and duration_sec (INT64), then insert 10 realistic sample rows."`
+3. **Run an analytical query safely (`--dry_run` first):** `"Check the scanned bytes with --dry_run first, then query web_analytics to find visit count and average session duration grouped by page."`
+
+Testing that aggregation pattern live in Antigravity with `bq query --use_legacy_sql=false --dry_run` validates SQL syntax with zero bytes billed before execution:
+
+```text
+$ bq --project_id=YOUR_PROJECT_ID query --use_legacy_sql=false --dry_run \
+  'WITH web_analytics AS (SELECT TIMESTAMP("2026-12-21 09:00:00+00") AS ts, "v-001" AS visitor_id, "/docs/plugin" AS page, 145 AS duration_sec) SELECT page, COUNT(*) AS visits, ROUND(AVG(duration_sec), 1) AS avg_duration_sec FROM web_analytics GROUP BY page'
+Query successfully validated. Assuming the tables are not modified, running this query will process 0 bytes of data.
+```
+
+### Important Security Pattern: The BigQuery Least-Privilege IAM Split
+
+When connecting Cloud Run to BigQuery, one subtle mistake trips up almost every first-time team: assuming one single role covers both running SQL queries and reading/writing table rows. Grounding against official IAM docs via Developer Knowledge MCP (`documents/docs.cloud.google.com/iam/docs/roles-permissions/bigquery` and `bigquery/docs/access-control`) clarifies the clean split:
+
+- **`roles/bigquery.jobUser` (Compute / Execution, project scope):** Allows the service account to *run* BigQuery query, load, or export jobs, but grants zero access to read or modify table data on its own.
+- **`roles/bigquery.dataViewer` (Read-only data, dataset/table scope):** Allows reading existing table data and metadata without permission to change or delete rows.
+- **`roles/bigquery.dataEditor` (Read/write data, dataset/table scope):** Allows streaming inserts (`insert_rows_json`), updating rows, and managing tables inside that dataset.
+
+In Scenario 3 below, `feedback-classifier-sa` only streams rows with `insert_rows_json`, so `roles/bigquery.dataEditor` scoped to `customer_feedback` is enough. The moment you add a `GET /api/stats` endpoint that executes SQL via `client.query(...)`, pair dataset-scoped `roles/bigquery.dataViewer` (or `dataEditor`) with project-scoped `roles/bigquery.jobUser` rather than granting broad `roles/bigquery.admin`.
+
 ### The 6-Prompt Runbook
 
 Full copy-paste prompts, SQL DDL, and troubleshooting live in [`scenarios/03-feedback-classifier/README.md`](../scenarios/03-feedback-classifier/README.md):
@@ -216,4 +253,4 @@ You have now deployed and verified three serverless applications exercising over
 
 Before you delete your code or move on to your next sprint, what about the specialized **Day-2 engineering skills** hiding in the 241-skill catalog: static code-aware IAM analyzers, Well-Architected security and cost reviews, Cloud Logging FinOps spend audits, and database selection matrices?
 
-In **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, WAF Reviews, Logging FinOps, and Database Selection](./part-04-day2-skill-workouts.md)**, we run four real audits directly against the exact apps we just built, with zero new cloud servers required.
+In **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, Full WAF Triad (Security, Reliability, Cost), Logging FinOps, and Database Selection](./part-04-day2-skill-workouts.md)**, we run four real audits directly against the exact apps we just built, with zero new cloud servers required.

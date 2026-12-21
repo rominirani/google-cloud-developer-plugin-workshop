@@ -20,11 +20,11 @@
   <!-- Card 2 -->
   <rect x="576" y="170" width="496" height="162" rx="14" fill="#ffffff" stroke="#137333" stroke-width="2"/>
   <rect x="576" y="170" width="10" height="162" fill="#137333"/>
-  <text x="604" y="204" font-size="17" font-weight="700" fill="#137333">2. Well-Architected Security &amp; Cost Review</text>
-  <text x="604" y="228" font-size="13" font-weight="700" fill="#64748b">Skills: google-cloud-waf-security + waf-cost-optimization</text>
-  <text x="604" y="260" font-size="14" fill="#334155">Evaluates workloads against 5 Security principles (incl. SAIF</text>
-  <text x="604" y="282" font-size="14" fill="#334155">for Scenario 3 Gemini) and 3 FinOps phases (Inform, Optimize,</text>
-  <text x="604" y="308" font-size="13.5" font-weight="700" fill="#0f172a">Operate) with prioritized production hardening actions.</text>
+  <text x="604" y="204" font-size="17" font-weight="700" fill="#137333">2. Full Well-Architected Triad Review</text>
+  <text x="604" y="228" font-size="12.5" font-weight="700" fill="#64748b">Skills: waf-security + waf-reliability + waf-cost-optimization</text>
+  <text x="604" y="260" font-size="14" fill="#334155">Runs a structured consultant interview covering Zero Trust,</text>
+  <text x="604" y="282" font-size="14" fill="#334155">SAIF, SLOs, RTO/RPO, Dead-Letter Queues, and FinOps with</text>
+  <text x="604" y="308" font-size="13.5" font-weight="700" fill="#0f172a">a concrete Reliability &amp; Security Validation Checklist.</text>
 
   <!-- Card 3 -->
   <rect x="48" y="356" width="496" height="162" rx="14" fill="#ffffff" stroke="#c5221f" stroke-width="2"/>

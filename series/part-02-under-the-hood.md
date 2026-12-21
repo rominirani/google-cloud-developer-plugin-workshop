@@ -1,4 +1,4 @@
-# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 4)
+# Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work (Part 2 of 5)
 
 *Opening the hood on `google-cloud-developer` v1.1.26 with live Antigravity benchmarks, exact CLI guardrails, and on-demand catalog discovery.*
 

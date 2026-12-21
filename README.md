@@ -13,18 +13,17 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 ```text
 .
 ├── presentations/
-│   ├── 00-starter-presentation/          # Part 0: 15-slide (+ 1 appendix) concept & setup deck (Google Slides + PDF + blueprint)
-│   └── 01-workshop-scenarios-deck/       # Part 1: 16-slide hands-on participant deck (Google Slides + PDF + blueprint)
+│   ├── 00-starter-presentation/          # Deck 1: 15-slide (+ 1 appendix) starter & guardrail deck (Parts 1 & 2)
+│   ├── 01-workshop-scenarios-deck/       # Deck 2: 16-slide hands-on participant build deck (Part 3)
+│   └── 02-architect-and-day2-ops-deck/   # Deck 3: 12-slide Architects & Day-2 Ops deck (Parts 4 & 5)
 ├── series/
-│   ├── README.md                         # Blog Series index (updated for v1.1.26)
+│   ├── README.md                         # 5-Part Blog Series index (updated for v1.1.26)
 │   ├── part-01-getting-started.md        # Part 1: Mental models, setup & 4 first prompts
 │   ├── part-02-under-the-hood.md         # Part 2: gcloud 30.67x benchmark, guardrails & on-demand discovery
-│   ├── part-03-hands-on-scenarios.md     # Part 3: 3 progressive serverless project scenarios
-│   ├── part-04-day2-skill-workouts.md    # Part 4: Zero-infra Day-2 audits (Code-Aware IAM, WAF, FinOps, DBs)
-│   ├── part-05-from-prompts-to-finops-plugin.md # Part 5 (Bonus): Prompt -> Skill -> Companion Cost Plugin
+│   ├── part-03-hands-on-scenarios.md     # Part 3: BigQuery warm-up, IAM split & 3 serverless scenarios
+│   ├── part-04-day2-skill-workouts.md    # Part 4: Zero-infra Day-2 audits (IAM, Full WAF Triad, FinOps, DBs)
+│   ├── part-05-solution-architecture.md  # Part 5: 4-Phase Solution Architecture Skill (Media Analytics < $500/mo)
 │   └── diagrams/                         # 9 editable SVGs + 2x Retina PNGs
-├── plugins/
-│   └── gcp-cost-guardian/                # Open agent-plugins.org v1.0.0 companion FinOps plugin
 └── scenarios/
     ├── 01-event-photo-wall/              # Beginner (20 min): Cloud Run + Cloud Storage (UBLA) + Keyless IAM
     ├── 02-tea-shop-order-queue/          # Intermediate (25 min): 2x Cloud Run + Pub/Sub OIDC + Firestore + 5xx Alert
@@ -33,15 +32,15 @@ It starts from square one (explaining what an Agent Harness, an Agent Plugin, a 
 
 ---
 
-## 4-Part Blog Series (`v1.1.26`)
+## 5-Part Blog Series (`v1.1.26`)
 
 Read the full plain-English tutorial series verified live in Google Antigravity ([series/README.md](./series/README.md)):
 
 1. **[Part 1: Getting Started with the Google Cloud Developer Plugin](./series/part-01-getting-started.md)**
 2. **[Part 2: Inside the Google Cloud Developer Plugin: How Skills, Guardrails, and Live Discovery Work](./series/part-02-under-the-hood.md)**
 3. **[Part 3: Hands-On Scenarios: Putting Specific Google Cloud Skills to Work](./series/part-03-hands-on-scenarios.md)**
-4. **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, WAF Reviews, Logging FinOps, and Database Selection](./series/part-04-day2-skill-workouts.md)**
-5. **[Part 5 (Bonus): From One Good Prompt to Your Own Google Cloud Cost Plugin](./series/part-05-from-prompts-to-finops-plugin.md)** (paired with the runnable companion plugin [`plugins/gcp-cost-guardian`](./plugins/gcp-cost-guardian/README.md))
+4. **[Part 4: Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, Full WAF Triad, Logging FinOps, and Database Selection](./series/part-04-day2-skill-workouts.md)**
+5. **[Part 5: From Ambiguous Idea to Validated Blueprint: The Google Cloud Solution Architecture Skill](./series/part-05-solution-architecture.md)**
 
 ---
 
@@ -49,8 +48,9 @@ Read the full plain-English tutorial series verified live in Google Antigravity 
 
 | Order | Deck | Length | Live Google Slides | Offline PDF & Speaker Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| **Part 0** | **Getting Started with the Google Cloud Developer Plugin** | 15 slides + 1 appendix (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
-| **Part 1** | **Hands-On Workshop: 3 Google Cloud Scenarios** | 16 slides (~70 min workshop) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
+| **Deck 1** | **Getting Started with the Google Cloud Developer Plugin** *(Parts 1 & 2)* | 15 slides + 1 appendix (~30 min incl. demo) | [Open in Google Slides](https://docs.google.com/presentation/d/1Z7bBrjBoNpQagzlk8TPVKm7cvyM1A4C3bArKfDdHTos/edit) | [Overview](./presentations/00-starter-presentation/README.md) / [slides.pdf](./presentations/00-starter-presentation/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/00-starter-presentation/SLIDE_BLUEPRINT.md) |
+| **Deck 2** | **Hands-On Workshop: 3 Google Cloud Scenarios** *(Part 3)* | 16 slides (~70 min workshop) | [Open in Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Overview](./presentations/01-workshop-scenarios-deck/README.md) / [slides.pdf](./presentations/01-workshop-scenarios-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md) |
+| **Deck 3** | **Architects & Day-2 Ops with the Google Cloud Developer Plugin** *(Parts 4 & 5)* | 12 slides (~40 min session) | [Open in Google Slides](https://docs.google.com/presentation/d/1ti6W2jKiRLjkKOeGRunqmgSp70Y00lH2nZ-VhY0VmgM/edit) | [Overview](./presentations/02-architect-and-day2-ops-deck/README.md) / [slides.pdf](./presentations/02-architect-and-day2-ops-deck/slides.pdf) / [SLIDE_BLUEPRINT.md](./presentations/02-architect-and-day2-ops-deck/SLIDE_BLUEPRINT.md) |
 
 ---
 

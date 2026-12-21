@@ -24,7 +24,7 @@
 | **10** | Light | 2x2 Console Verification Grid | Prove Decoupling and Security in the Console | [Scenario 02](../../scenarios/02-tea-shop-order-queue/README.md) |
 | **11** | Dark | Scenario 03 Opener | Customer Feedback Classifier and Live Log Detective | [Scenario 03](../../scenarios/03-feedback-classifier/README.md) |
 | **12** | Light | Dual-Track Flow Diagram | Structured AI Pipeline Plus Live Ops Debugging | [Scenario 03](../../scenarios/03-feedback-classifier/README.md) |
-| **13** | Light | 2x3 Prompt Card Grid | Six Prompts: Build, Query Safely, Break and Debug | [Scenario 03](../../scenarios/03-feedback-classifier/README.md) |
+| **13** | Light | 2x3 Prompt Card Grid | Six Prompts: Build, Query Safely (BigQuery IAM split), Break and Debug | [Scenario 03](../../scenarios/03-feedback-classifier/README.md) |
 | **14** | Light | 2x2 Console Verification Grid | Inspect BigQuery Partitions and Live Error Logs | [Scenario 03](../../scenarios/03-feedback-classifier/README.md) |
 | **15** | Light | 4 Vertical Pillars + Gotchas Strip | Four Guardrails You Just Saw in Action | [Workshop Home](../../README.md) |
-| **16** | Dark | Recap + Monday Try + 4 Resource Links | You Built 3 Cloud Apps with One Open Plugin | [Starter Deck](../00-starter-presentation/README.md) |
+| **16** | Dark | Recap + Next Up (Deck 3) + 4 Resource Links | You Built 3 Cloud Apps with One Open Plugin | [Deck 3: Architects & Day-2 Ops](../02-architect-and-day2-ops-deck/README.md) |

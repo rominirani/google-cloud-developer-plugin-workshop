@@ -19,7 +19,7 @@
 - **Headline:** Why AI Coding Agents Struggle on Cloud
 - **On-Screen Text (3 Cards):**
   1. **Guesses Old Flags:** Models learn from older blog posts and invent flags that fail in your terminal (`--min-scale=1 (invalid!)`)
-  2. **Floods Its Memory:** One unfiltered list command dumps huge JSON and pushes your code out of context (`254 KB from 1 list call`)
+  2. **Floods Its Memory:** One unfiltered list command dumps huge JSON and pushes your code out of context (`46 KB (just 9 services)`)
   3. **Skips Safety Checks:** Without guardrails, agents suggest static JSON keys or run destructive deletes (`keys create / delete`)
 - **Speaker Notes:** If you have ever asked an AI coding assistant to deploy an app or inspect your Google Cloud project, you have probably bumped into at least one of these three headaches. First, models learn from older tutorials on the web, so they confidently invent flags that do not exist, like `--min-scale` instead of `--min-instances`. Second, a single unfiltered `gcloud` list command can dump a quarter megabyte of raw JSON into the chat, crowding out your actual code. Third, without guardrails, an eager agent might suggest downloading a static JSON key file or running a destructive delete command without checking first. Before we look at the fix, let's explain two simple terms that people use all the time: Agent Harness and Agent Plugin.
 
@@ -76,7 +76,7 @@
 - **Headline:** Live Official Docs + 241 On-Demand Skills
 - **On-Screen Text (2 Cards):**
   - **20+ Developer Knowledge Remote MCP (`developerknowledge.googleapis.com/mcp`):** Live official docs over HTTPS across Cloud, Gemini, ADK, Firebase, and Go. Returns exact doc citations & snippets with built-in REST fallback if offline or 429.
-  - **241 On-Demand Skills (`finding-google-skills`, `github.com/google/skills`):** Searches live `google/skills` catalog (`index.json`), loads only 1 to 3 skills per task across Cloud Run, BigQuery, DBs, and WAF, with ephemeral fetch and zero disk clutter.
+  - **241 On-Demand Skills (`finding-google-skills`, `github.com/google/skills`):** Searches live `google/skills` catalog (`index.json`), loads only 1 to 3 skills per task across Cloud Run, BigQuery, WAF Triad & Arch, with ephemeral fetch and zero disk clutter.
 - **Speaker Notes:** People often ask why the plugin only bundles 5 skills when Google publishes 241 skills on GitHub. Imagine trying to carry 241 textbooks into a meeting just in case one topic comes up. Instead, the plugin bundles the 5 essentials plus a smart librarian called `finding-google-skills`. When you ask about BigQuery, AlloyDB, Cloud Run, or a Well-Architected security review, it checks the live catalog, fetches just 1 to 3 matching playbooks for that session, and leaves your workspace clean. Alongside that, Developer Knowledge MCP grounds answers against 20+ official Google documentation sites live.
 
 ### Slide 10 | Setup Across Harnesses (Light) | 1.5 min
@@ -124,7 +124,7 @@
     - Plugin & 241 Skills Repo: `github.com/google/skills`
     - Open Agent Plugins Spec: `agent-plugins.org`
     - Antigravity Hands-On Codelab: `codelabs.developers.google.com/cloud-dev-plugin-agy`
-    - Developer Knowledge MCP Docs: `developers.google.com/knowledge/mcp`
+    - 5-Part Series, Code & 3 Slide Decks: `rominirani/google-cloud-developer-plugin-workshop`
 - **Speaker Notes:** To wrap up: you do not need to memorize hundreds of cloud flags or build separate guardrails for every AI coding tool your team uses. Install one open plugin, use it inside Antigravity, Claude Code, Codex CLI, or any open harness, and start working safely on Google Cloud with live docs and zero static keys. Grab a photo of these links, try the four starter prompts today, and I would love to answer your questions.
 
 ### Slide 15 | Thank You & Q&A (Dark) | Q&A
@@ -137,10 +137,10 @@
 - **Status:** Marked **Skipped** in Google Slides (backup benchmark slide for Q&A or offline PDF reference)
 - **Headline:** Smaller Context, Smarter Agent
 - **On-Screen Text:**
-  - Hero Stat: **`30x`** smaller CLI output (96.7% fewer tokens)
-  - Visual Comparison Bars (Real Benchmark: Listing 56 Cloud Run Services):
-    - Without Plugin (`gcloud run services list --format=json`): **254 KB** (~63,600 tokens)
-    - With Plugin (`--format="json(metadata.name,status.url)"`): **8.3 KB** (~2,094 tokens)
+  - Hero Stat: **`30.7x`** smaller CLI output (96.7% fewer tokens)
+  - Visual Comparison Bars (Live Benchmark: Listing 9 Cloud Run Services):
+    - Without Plugin (`gcloud run services list --format=json`): **46,068 bytes** (~11,517 tokens)
+    - With Plugin (`--format="json(metadata.name,status.url)"`): **1,502 bytes** (~375 tokens)
   - Footer callout: *Less noise in context means faster answers, lower cost, and higher accuracy.*
 - **Speaker Notes:** Here is a real measurement we captured on a Google Cloud project with 56 Cloud Run services. A raw list command dumped 254 kilobytes into the chat, over 63,000 tokens, burning nearly a third of the model's working memory on a single lookup. With the plugin's two-step projection, the exact same answer took just 8.3 kilobytes, roughly 2,000 tokens. That is a 30x reduction. Think of it like asking a friend for one phone number instead of handing them the entire city phone book.
 

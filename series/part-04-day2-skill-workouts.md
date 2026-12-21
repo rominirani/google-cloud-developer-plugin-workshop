@@ -1,4 +1,4 @@
-# Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, WAF Reviews, Logging FinOps, and Database Selection (Part 4 of 4)
+# Zero-Infra Day-2 Skill Workouts: Code-Aware IAM, Full WAF Triad (Security, Reliability, Cost), Logging FinOps, and Database Selection (Part 4 of 5)
 
 *Four specialized Google Cloud catalog skills you can run today against your existing code and project without deploying a single new server, verified live in Antigravity.*
 
@@ -6,7 +6,7 @@ Most developers install the **Google Cloud Developer Plugin** (`google-cloud-dev
 
 Yet some of the highest-leverage skills inside the 241-skill catalog (`github.com/google/skills`) have nothing to do with deploying new infrastructure. They are **Day-2 engineering skills** that audit what you already have: scanning Python source code to prove minimal IAM roles, checking workloads against Google Cloud's Well-Architected Framework, catching accidental Cloud Logging spend, and helping teams choose the right managed database before scaling up.
 
-In this final part of the series, we run four zero-infra skill workouts directly against our three workshop apps and live sandbox project inside Google Antigravity, sharing the exact live tool outputs and one genuine real-world FinOps surprise we caught along the way.
+In this fourth part of the series, we run four zero-infra skill workouts directly against our three workshop apps and live sandbox project inside Google Antigravity, sharing the exact live tool outputs, interactive Well-Architected Framework assessments across Security, Reliability, and Cost, and one genuine real-world FinOps surprise we caught along the way.
 
 ![Four Specialized Audits You Can Run on Your Existing Code Today](./diagrams/07-day2-audit-skills-map.png)
 
@@ -87,27 +87,59 @@ Look at one more real check from our live run: when we checked whether `policyas
 
 ---
 
-## Workout 2: Well-Architected Security and Cost Review
+## Workout 2: Full Well-Architected Triad Review (Security + Reliability + Cost Optimization)
 
-**Catalog Skills Triggered:** `google-cloud-waf-security` (`v1.0.3`, 18,603 bytes) and `google-cloud-waf-cost-optimization` (`v1.0.4`, 10,771 bytes)  
-**Everyday Question:** *"Before taking these three workshop prototypes into production, what security gaps and cost traps would a Google Cloud architect flag?"*
+**Catalog Skills Triggered:** `google-cloud-waf-security` (`v1.0.3`, 18,603 bytes), `google-cloud-waf-reliability` (`v1.1.2`, 193 lines), and `google-cloud-waf-cost-optimization` (`v1.0.4`, 10,771 bytes)  
+**Everyday Question:** *"Before taking these three workshop prototypes into production, what security gaps, reliability failure modes, and cost traps would a senior Google Cloud architect flag?"*
+
+### Why WAF Skills Feel Different: The Structured Consultant Interview
+
+One of the biggest misconceptions about Google Cloud's Well-Architected Framework (WAF) skills is thinking they work like automated CLI scanners that dump generic advice. When you read the actual `SKILL.md` files for `google-cloud-waf-security`, `google-cloud-waf-reliability`, and `google-cloud-waf-cost-optimization`, they turn your agent into a **structured enterprise cloud consultant**:
+
+1. **They interview you first:** Each skill carries a structured set of **Workload Assessment Questions** covering Zero Trust boundaries, user-experience SLOs and error budgets, RTO/RPO targets, single-region vs. multi-region dependencies, graceful degradation, and spend accountability.
+2. **They map your answers to concrete Google Cloud controls:** Instead of vague reminders to "be resilient," they point to specific patterns (Cloud Armor, KMS CMEK, Pub/Sub dead-letter topics, exponential backoff with jitter, multi-region Firestore/Cloud Storage, Cloud Monitoring golden-signal alerts, and storage lifecycle rules).
+3. **They output a crisp Validation Checklist** you can track directly in your pull requests or launch review doc.
+
+*(Good to know: `github.com/google/skills` now publishes all **6 Well-Architected pillar skills**: `google-cloud-waf-security`, `google-cloud-waf-reliability`, `google-cloud-waf-cost-optimization`, `google-cloud-waf-operational-excellence`, `google-cloud-waf-performance-optimization`, and `google-cloud-waf-sustainability`.)*
 
 ### Copy-Paste Prompt to Try
 
 ```text
-Fetch the google-cloud-waf-security and google-cloud-waf-cost-optimization skills from github.com/google/skills and run a plain-English production readiness review across Scenarios 1, 2, and 3 in this repository. Map every finding to the exact Well-Architected principle and give concrete next steps.
+Fetch google-cloud-waf-security, google-cloud-waf-reliability, and google-cloud-waf-cost-optimization from github.com/google/skills. First ask me 5 targeted workload assessment questions covering Security, Reliability (SLOs, RTO/RPO, multi-region failover, graceful degradation), and Cost Optimization for Scenarios 1, 2, and 3. After I answer, produce a pillar-by-pillar findings table and a Reliability Validation Checklist.
 ```
 
-### Structured Findings Grounded in the Real Skill Pillars
+### Example Consultant Interview Loop (What the Agent Asks First)
 
-Evaluating our three apps directly against the core principles in `google-cloud-waf-security` (`v1.0.3`) and `google-cloud-waf-cost-optimization` (`v1.0.4`) surfaces clear, actionable Day-2 upgrades beyond workshop defaults:
+When running `google-cloud-waf-reliability` (`v1.1.2`) against our Scenario 2 Tea-Shop Order Queue and Scenario 3 Feedback Classifier, the skill probes user-impacting realities before prescribing infrastructure:
+
+- **Q1 (User-focused SLO):** *"If `kitchen-worker` slows down during the 4:00 PM rush, what is acceptable to customers: taking orders immediately while kitchen prep catches up in 2 minutes, or rejecting orders?"* -> Keeps checkout available (`order-web` returns `202 Accepted`) while Pub/Sub buffers spikes cleanly.
+- **Q2 (RTO / RPO & Single-Region Risk):** *"Are Scenarios 1 to 3 running in a single region (`us-central1`)? What is your maximum tolerable downtime (RTO) and data loss (RPO) during a regional outage?"* -> Exposes that single-region Cloud Run services and buckets are fine for a meetup demo, but a 500-store production rollout needs regional failover planning and scheduled Firestore backups.
+- **Q3 (Graceful Degradation):** *"What happens in Scenario 3 if Vertex AI Gemini throttles or times out on a batch of reviews?"* -> Flags missing retries with exponential backoff + jitter and a fallback path so user submissions are not silently dropped.
+
+### Structured Findings Grounded in All Three WAF Skill Pillars
+
+Evaluating our three apps directly against the core principles in `google-cloud-waf-security` (`v1.0.3`), `google-cloud-waf-reliability` (`v1.1.2`), and `google-cloud-waf-cost-optimization` (`v1.0.4`) surfaces clear Day-2 upgrades beyond workshop defaults:
 
 | WAF Pillar & Core Principle | What Scenarios 1 to 3 Already Do Well | Production Day-2 Upgrade to Add Next |
 | :--- | :--- | :--- |
 | **Security: Zero Trust** | Dedicated Service Accounts (`0` JSON keys), private `kitchen-worker` (`--no-allow-unauthenticated`), OIDC Pub/Sub push tokens, bucket-scoped `roles/storage.objectUser`. | Add Cloud Armor rate limiting in front of public `event-photo-wall` and `order-web`, and enforce `iam.automaticIamGrantsForDefaultServiceAccounts` at the org level. |
-| **Security: Shift-Left Security** | Non-root `Dockerfile`, automated ASGI security tests (`422` validation, `403` auth check, MIME allowlist, `html.escape()`). | Add Artifact Registry vulnerability scanning and Binary Authorization attestations in Cloud Build before deploying revisions. |
-| **Security: Use AI Securely (SAIF)** | Scenario 3 forces strict Pydantic JSON output (`FeedbackClassification`) and authenticates to Vertex AI keylessly. | Add Model Armor prompt-injection screening on `review_text` and Cloud DLP / Sensitive Data Protection redaction before writing customer feedback into BigQuery. |
+| **Security: Shift-Left & AI (SAIF)** | Non-root `Dockerfile`, automated ASGI tests (`422` validation, `403` auth check, MIME allowlist, `html.escape()`), strict Pydantic JSON output for Gemini. | Add Artifact Registry vulnerability scanning, Binary Authorization, Model Armor prompt-injection checks on `review_text`, and Cloud DLP redaction before writing to BigQuery. |
+| **Reliability: SLOs & Golden Signals** | Scenario 2 includes a Terraform 5xx alert policy (`order_web_5xx_alert.tf`); Scenario 3 emits structured JSON `INFO`/`ERROR` logs with `trace_code`. | Define explicit user-facing SLIs/SLOs (for example, 99.9% of tea orders acknowledged under 500 ms) and build a Cloud Monitoring dashboard covering all four golden signals (latency, traffic, errors, saturation). |
+| **Reliability: Redundancy & Graceful Degradation** | Async Pub/Sub decoupling protects `order-web` from `kitchen-worker` latency; Cloud Run autoscales horizontally across zones within a region. | Attach a **Pub/Sub Dead-Letter Topic** (`--dead-letter-topic`, `--max-delivery-attempts=5`) for poison messages, add exponential backoff + jitter on Vertex AI calls, enable scheduled Firestore backups, and test restore drills against explicit RTO/RPO targets. |
 | **Cost: Inform & Optimize** | Serverless scale-to-zero (`--min=0`), `--max-instances=3` guardrails, BigQuery `PARTITION BY event_date`, `CLUSTER BY urgency, category`, and `--dry_run` checks. | Add Cloud Storage lifecycle rules (auto-delete or transition old receipts after 90 days), set a BigQuery maximum-bytes-billed cap on queries, and configure Cloud Billing Budgets + FinOps Hub alerts. |
+
+### Reliability Validation Checklist (From `google-cloud-waf-reliability` `v1.1.2`)
+
+Before promoting any prototype from Part 3 to production, check off these eight concrete items from the skill's official validation checklist:
+
+- [ ] User-focused SLIs and SLOs (with error budgets) are explicitly defined and actively monitored.
+- [ ] Single points of failure are eliminated through cross-zone (or cross-region) redundancy matching your RTO/RPO.
+- [ ] Horizontal autoscaling and proactive quota monitoring are configured for traffic spikes.
+- [ ] Application health checks (`/health`) and golden-signal alerts are wired cleanly.
+- [ ] Automated backup schedules (Firestore / BigQuery snapshots) and routine restore drills are verified.
+- [ ] Graceful degradation patterns (Pub/Sub dead-letter topic, timeouts, retries with exponential backoff and jitter) are implemented.
+- [ ] Periodic game days or rollback drills test failure recovery before real incidents hit.
+- [ ] A blameless postmortem template is ready so outages turn into permanent engineering fixes.
 
 ---
 
@@ -192,18 +224,10 @@ Notice the practical architectural takeaway: you do **not** have to replace Fire
 
 ---
 
-## Wrapping Up the Four-Part Series
+## What to Read Next
 
-Across these four posts, we went from zero assumptions to live-verified Google Cloud engineering powered by one open, harness-neutral plugin (`google-cloud-developer` `v1.1.26`):
+Across Parts 1 through 4, we set up the plugin, inspected its safety guardrails under the hood, built three progressive serverless apps, and ran four zero-infra Day-2 audits (`iam-helper-for-code-aware-access`, the full Well-Architected Triad of `security` + `reliability` + `cost-optimization`, `cloud-logging-finops`, and `cloud-databases-onboarding`).
 
-1. **[Part 1](./part-01-getting-started.md):** Understood Agent Harnesses vs. Agent Plugins, installed `v1.1.26` in 60 seconds, and ran four safe starter prompts.
-2. **[Part 2](./part-02-under-the-hood.md):** Verified the 4-step `gcloud` safety engine, measured a live `30.67x` CLI token reduction, and traced ephemeral on-demand fetching across 241 catalog skills.
-3. **[Part 3](./part-03-hands-on-scenarios.md):** Built and tested three progressive serverless apps across Cloud Run, Cloud Storage, Pub/Sub OIDC push, Firestore, Gemini (`google-genai`), BigQuery, and Cloud Logging.
-4. **Part 4 (this post):** Exercised five specialized Day-2 skills (`iam-helper-for-code-aware-access`, `google-cloud-waf-security`, `google-cloud-waf-cost-optimization`, `cloud-logging-finops`, and `cloud-databases-onboarding`) with zero new infrastructure.
+Now comes one of the highest-leverage workflows in the entire 241-skill catalog: **what if you do not have any code or infrastructure yet, only a messy business problem and a hard monthly budget?**
 
-### Where to Go Next
-
-- **Clone the Full Workshop Repo (Slides, Diagrams, Guides & Tests):** [github.com/rominirani/google-cloud-developer-plugin-workshop](https://github.com/rominirani/google-cloud-developer-plugin-workshop)
-- **Browse All 241 Google Agent Skills:** [github.com/google/skills](https://github.com/google/skills)
-- **Try the Official Hands-On Codelab:** [codelabs.developers.google.com/cloud-dev-plugin-agy](https://codelabs.developers.google.com/cloud-dev-plugin-agy)
-- **Explore the Open Plugin Standard:** [agent-plugins.org](https://agent-plugins.org/)
+In **[Part 5: From Ambiguous Idea to Validated Blueprint: The Google Cloud Solution Architecture Skill](./part-05-solution-architecture.md)**, we run `google-cloud-solution-architecture` (`v1.0.10`) through all four structured phases (strict Requirements Discovery without premature product bias, Developer Knowledge MCP-grounded blueprint and diagram, static Pre-Deployment Validation, and final Solution Packaging) on a real 5,000-articles-per-hour media analytics platform capped under $500/month.
