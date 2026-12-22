@@ -7,6 +7,7 @@ Everything you need is linked in this repository:
 - **Deck 2 (3 Real Apps, 1 Prompt Each, 8 slides):** [Google Slides](https://docs.google.com/presentation/d/1GavC4ius1FTgd9pW5tAiyB2U_ERd0m8IeABBNS40I48/edit) | [Offline PDF](./presentations/01-workshop-scenarios-deck/slides.pdf) | [Speaker Notes](./presentations/01-workshop-scenarios-deck/SLIDE_BLUEPRINT.md)
 - **Written Guides:** [series/README.md](./series/README.md) *(Hands-on core: Parts 1, 3, 4, and 5; **[Part 2: Under the Hood](./series/part-02-under-the-hood.md)** and **[Part 6: Full 6-Pillar WAF Architecture (FestPass)](./series/part-06-waf-solution-architecture.md)** are optional additional reading / architect tracks.)*
 - **Tested Reference Apps & Local Tests:** [`scenarios/01-event-photo-wall`](./scenarios/01-event-photo-wall/README.md), [`scenarios/02-tea-shop-order-queue`](./scenarios/02-tea-shop-order-queue/README.md), [`scenarios/03-feedback-classifier`](./scenarios/03-feedback-classifier/README.md), and optional [`scenarios/04-festpass-waf-architecture`](./scenarios/04-festpass-waf-architecture/README.md)
+- **Live Participant Feedback Instructions:** [`WORKSHOP_FEEDBACK.md`](./WORKSHOP_FEEDBACK.md) (30-second Remote MCP + browser screenshot setup; share today's `<EVENT_CODE>` on Slide 1)
 
 ---
 
@@ -33,6 +34,7 @@ For **large live workshops (25+ people on shared venue Wi-Fi)**, sending this sh
 - [ ] Open **Deck 1** and **Deck 2** in presenter mode (or download the offline PDFs as a backup).
 - [ ] Keep **Deck 1, Slides 6 to 9 & Slide 16** (how the plugin works under the hood and the `30.67x` CLI token-reduction benchmark) handy as optional Q&A backup if attendees ask about internals.
 - [ ] Verify outbound HTTPS access on venue Wi-Fi to `googleapis.com`, `docs.cloud.google.com`, and `raw.githubusercontent.com`.
+- [ ] *(Optional)* Share [`WORKSHOP_FEEDBACK.md`](./WORKSHOP_FEEDBACK.md) plus today's `<EVENT_CODE>` in room chat so attendees can submit issues or screenshots directly from their Agent Harness.
 
 ---
 
